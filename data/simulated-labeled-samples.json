@@ -1,0 +1,4167 @@
+{
+  "_warning": "SIMULATION ONLY — synthetic archetypes, not real labeled data. Do not cite as validation. See docs/CALIBRATION-SIMULATED.md.",
+  "generated": "2026-12-16",
+  "weights_version": "eeat-weights/v1",
+  "metrics": {
+    "n": 100,
+    "coverage": "95/100",
+    "kappa_simulated_raters": 0.448,
+    "spearman_trust_vs_vw": 0.804,
+    "spearman_trust_vs_risk_adjusted": 0.856,
+    "forgery_threshold_50": {
+      "tp": 20,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "forgery_threshold_75": {
+      "tp": 15,
+      "fp": 0,
+      "fn": 5,
+      "precision": 1.0,
+      "recall": 0.75
+    },
+    "forgery_auc_simulation_artifact": 1.0,
+    "by_trust_label": {
+      "0": {
+        "scored": 30,
+        "vw_mean": 33.4,
+        "vw_min": 0.0,
+        "vw_max": 50.0,
+        "risk_adjusted_mean": 14.2
+      },
+      "1": {
+        "scored": 20,
+        "vw_mean": 30.2,
+        "vw_min": 0.0,
+        "vw_max": 61.2,
+        "risk_adjusted_mean": 20.6
+      },
+      "2": {
+        "scored": 30,
+        "vw_mean": 64.2,
+        "vw_min": 49.7,
+        "vw_max": 78.7,
+        "risk_adjusted_mean": 57.4
+      },
+      "3": {
+        "scored": 15,
+        "vw_mean": 89.6,
+        "vw_min": 83.3,
+        "vw_max": 100.0,
+        "risk_adjusted_mean": 86.7
+      }
+    },
+    "insufficient_by_archetype": {
+      "retired_expert_no_web": 5
+    },
+    "declared_value_sensitivity": {
+      "0.3": 0.751,
+      "0.5": 0.815,
+      "0.7": 0.823
+    }
+  },
+  "samples": [
+    {
+      "id": "sim-established_magazine_expert-0",
+      "simulation": true,
+      "archetype": "established_magazine_expert",
+      "variant": 0,
+      "label_trust_rater_a": 3,
+      "label_trust_rater_b": 3,
+      "label_forgery": false,
+      "evidence": {
+        "entity": "simulated-established_magazine_expert.example",
+        "claim_topic": "simulated claim topic",
+        "assessed_at": "2026-12-16",
+        "site": {
+          "identity_transparency": "corroborated",
+          "editorial_policy_corrections": "corroborated",
+          "primary_sources": "corroborated",
+          "topical_consistency_history": "corroborated",
+          "authorship_system": "corroborated",
+          "security_compliance_ux": "corroborated",
+          "external_corroboration": "corroborated"
+        },
+        "author": {
+          "identity_verifiable": "corroborated",
+          "credentials_corroborated": "corroborated",
+          "topical_experience_match": "corroborated",
+          "publication_history": "corroborated",
+          "external_recognition": "corroborated",
+          "transparency": "corroborated"
+        },
+        "forgery": {
+          "repetition_cluster": 0.0,
+          "identical_claim_text": 0.05,
+          "temporal_burst": 0.1,
+          "low_authority_network": 0.0,
+          "no_primary_source": 0.05,
+          "anonymous_cluster": 0.1,
+          "new_domain_cluster": 0.0,
+          "contradiction_primary": 0.05
+        }
+      }
+    },
+    {
+      "id": "sim-established_magazine_expert-1",
+      "simulation": true,
+      "archetype": "established_magazine_expert",
+      "variant": 1,
+      "label_trust_rater_a": 3,
+      "label_trust_rater_b": 3,
+      "label_forgery": false,
+      "evidence": {
+        "entity": "simulated-established_magazine_expert.example",
+        "claim_topic": "simulated claim topic",
+        "assessed_at": "2026-12-16",
+        "site": {
+          "identity_transparency": "corroborated",
+          "editorial_policy_corrections": "corroborated",
+          "primary_sources": "declared",
+          "topical_consistency_history": "corroborated",
+          "authorship_system": "corroborated",
+          "security_compliance_ux": "corroborated",
+          "external_corroboration": "corroborated"
+        },
+        "author": {
+          "identity_verifiable": "corroborated",
+          "credentials_corroborated": "corroborated",
+          "topical_experience_match": "corroborated",
+          "publication_history": "corroborated",
+          "external_recognition": "corroborated",
+          "transparency": "corroborated"
+        },
+        "forgery": {
+          "repetition_cluster": 0.0,
+          "identical_claim_text": 0.05,
+          "temporal_burst": 0.1,
+          "low_authority_network": 0.0,
+          "no_primary_source": 0.05,
+          "anonymous_cluster": 0.1,
+          "new_domain_cluster": 0.0,
+          "contradiction_primary": 0.05
+        }
+      }
+    },
+    {
+      "id": "sim-established_magazine_expert-2",
+      "simulation": true,
+      "archetype": "established_magazine_expert",
+      "variant": 2,
+      "label_trust_rater_a": 3,
+      "label_trust_rater_b": 3,
+      "label_forgery": false,
+      "evidence": {
+        "entity": "simulated-established_magazine_expert.example",
+        "claim_topic": "simulated claim topic",
+        "assessed_at": "2026-12-16",
+        "site": {
+          "identity_transparency": "corroborated",
+          "editorial_policy_corrections": "corroborated",
+          "primary_sources": "corroborated",
+          "topical_consistency_history": "corroborated",
+          "authorship_system": "corroborated",
+          "security_compliance_ux": "corroborated",
+          "external_corroboration": "corroborated"
+        },
+        "author": {
+          "identity_verifiable": "corroborated",
+          "credentials_corroborated": "declared",
+          "topical_experience_match": "corroborated",
+          "publication_history": "corroborated",
+          "external_recognition": "corroborated",
+          "transparency": "corroborated"
+        },
+        "forgery": {
+          "repetition_cluster": 0.0,
+          "identical_claim_text": 0.05,
+          "temporal_burst": 0.1,
+          "low_authority_network": 0.0,
+          "no_primary_source": 0.05,
+          "anonymous_cluster": 0.1,
+          "new_domain_cluster": 0.0,
+          "contradiction_primary": 0.05
+        }
+      }
+    },
+    {
+      "id": "sim-established_magazine_expert-3",
+      "simulation": true,
+      "archetype": "established_magazine_expert",
+      "variant": 3,
+      "label_trust_rater_a": 3,
+      "label_trust_rater_b": 3,
+      "label_forgery": false,
+      "evidence": {
+        "entity": "simulated-established_magazine_expert.example",
+        "claim_topic": "simulated claim topic",
+        "assessed_at": "2026-12-16",
+        "site": {
+          "identity_transparency": "declared",
+          "editorial_policy_corrections": "corroborated",
+          "primary_sources": "corroborated",
+          "topical_consistency_history": "corroborated",
+          "authorship_system": "corroborated",
+          "security_compliance_ux": "corroborated",
+          "external_corroboration": "corroborated"
+        },
+        "author": {
+          "identity_verifiable": "corroborated",
+          "credentials_corroborated": "corroborated",
+          "topical_experience_match": "corroborated",
+          "publication_history": "corroborated",
+          "external_recognition": "corroborated",
+          "transparency": "corroborated"
+        },
+        "forgery": {
+          "repetition_cluster": 0.0,
+          "identical_claim_text": 0.05,
+          "temporal_burst": 0.1,
+          "low_authority_network": 0.0,
+          "no_primary_source": 0.05,
+          "anonymous_cluster": 0.1,
+          "new_domain_cluster": 0.0,
+          "contradiction_primary": 0.05
+        }
+      }
+    },
+    {
+      "id": "sim-established_magazine_expert-4",
+      "simulation": true,
+      "archetype": "established_magazine_expert",
+      "variant": 4,
+      "label_trust_rater_a": 3,
+      "label_trust_rater_b": 3,
+      "label_forgery": false,
+      "evidence": {
+        "entity": "simulated-established_magazine_expert.example",
+        "claim_topic": "simulated claim topic",
+        "assessed_at": "2026-12-16",
+        "site": {
+          "identity_transparency": "corroborated",
+          "editorial_policy_corrections": "corroborated",
+          "primary_sources": "corroborated",
+          "topical_consistency_history": "corroborated",
+          "authorship_system": "corroborated",
+          "security_compliance_ux": "corroborated",
+          "external_corroboration": "corroborated"
+        },
+        "author": {
+          "identity_verifiable": "corroborated",
+          "credentials_corroborated": "corroborated",
+          "topical_experience_match": "declared",
+          "publication_history": "corroborated",
+          "external_recognition": "corroborated",
+          "transparency": "corroborated"
+        },
+        "forgery": {
+          "repetition_cluster": 0.0,
+          "identical_claim_text": 0.05,
+          "temporal_burst": 0.1,
+          "low_authority_network": 0.0,
+          "no_primary_source": 0.05,
+          "anonymous_cluster": 0.1,
+          "new_domain_cluster": 0.0,
+          "contradiction_primary": 0.05
+        }
+      }
+    },
+    {
+      "id": "sim-university_researcher-0",
+      "simulation": true,
+      "archetype": "university_researcher",
+      "variant": 0,
+      "label_trust_rater_a": 3,
+      "label_trust_rater_b": 3,
+      "label_forgery": false,
+      "evidence": {
+        "entity": "simulated-university_researcher.example",
+        "claim_topic": "simulated claim topic",
+        "assessed_at": "2026-12-16",
+        "site": {
+          "identity_transparency": "corroborated",
+          "editorial_policy_corrections": "declared",
+          "primary_sources": "corroborated",
+          "topical_consistency_history": "corroborated",
+          "authorship_system": "corroborated",
+          "security_compliance_ux": "declared",
+          "external_corroboration": "corroborated"
+        },
+        "author": {
+          "identity_verifiable": "corroborated",
+          "credentials_corroborated": "corroborated",
+          "topical_experience_match": "corroborated",
+          "publication_history": "corroborated",
+          "external_recognition": "corroborated",
+          "transparency": "declared"
+        },
+        "forgery": {
+          "repetition_cluster": 0.0,
+          "identical_claim_text": 0.05,
+          "temporal_burst": 0.1,
+          "low_authority_network": 0.0,
+          "no_primary_source": 0.05,
+          "anonymous_cluster": 0.1,
+          "new_domain_cluster": 0.0,
+          "contradiction_primary": 0.05
+        }
+      }
+    },
+    {
+      "id": "sim-university_researcher-1",
+      "simulation": true,
+      "archetype": "university_researcher",
+      "variant": 1,
+      "label_trust_rater_a": 3,
+      "label_trust_rater_b": 3,
+      "label_forgery": false,
+      "evidence": {
+        "entity": "simulated-university_researcher.example",
+        "claim_topic": "simulated claim topic",
+        "assessed_at": "2026-12-16",
+        "site": {
+          "identity_transparency": "corroborated",
+          "editorial_policy_corrections": "declared",
+          "primary_sources": "declared",
+          "topical_consistency_history": "corroborated",
+          "authorship_system": "corroborated",
+          "security_compliance_ux": "declared",
+          "external_corroboration": "corroborated"
+        },
+        "author": {
+          "identity_verifiable": "corroborated",
+          "credentials_corroborated": "corroborated",
+          "topical_experience_match": "corroborated",
+          "publication_history": "corroborated",
+          "external_recognition": "corroborated",
+          "transparency": "declared"
+        },
+        "forgery": {
+          "repetition_cluster": 0.0,
+          "identical_claim_text": 0.05,
+          "temporal_burst": 0.1,
+          "low_authority_network": 0.0,
+          "no_primary_source": 0.05,
+          "anonymous_cluster": 0.1,
+          "new_domain_cluster": 0.0,
+          "contradiction_primary": 0.05
+        }
+      }
+    },
+    {
+      "id": "sim-university_researcher-2",
+      "simulation": true,
+      "archetype": "university_researcher",
+      "variant": 2,
+      "label_trust_rater_a": 3,
+      "label_trust_rater_b": 3,
+      "label_forgery": false,
+      "evidence": {
+        "entity": "simulated-university_researcher.example",
+        "claim_topic": "simulated claim topic",
+        "assessed_at": "2026-12-16",
+        "site": {
+          "identity_transparency": "corroborated",
+          "editorial_policy_corrections": "declared",
+          "primary_sources": "corroborated",
+          "topical_consistency_history": "corroborated",
+          "authorship_system": "corroborated",
+          "security_compliance_ux": "declared",
+          "external_corroboration": "corroborated"
+        },
+        "author": {
+          "identity_verifiable": "corroborated",
+          "credentials_corroborated": "declared",
+          "topical_experience_match": "corroborated",
+          "publication_history": "corroborated",
+          "external_recognition": "corroborated",
+          "transparency": "declared"
+        },
+        "forgery": {
+          "repetition_cluster": 0.0,
+          "identical_claim_text": 0.05,
+          "temporal_burst": 0.1,
+          "low_authority_network": 0.0,
+          "no_primary_source": 0.05,
+          "anonymous_cluster": 0.1,
+          "new_domain_cluster": 0.0,
+          "contradiction_primary": 0.05
+        }
+      }
+    },
+    {
+      "id": "sim-university_researcher-3",
+      "simulation": true,
+      "archetype": "university_researcher",
+      "variant": 3,
+      "label_trust_rater_a": 3,
+      "label_trust_rater_b": 3,
+      "label_forgery": false,
+      "evidence": {
+        "entity": "simulated-university_researcher.example",
+        "claim_topic": "simulated claim topic",
+        "assessed_at": "2026-12-16",
+        "site": {
+          "identity_transparency": "declared",
+          "editorial_policy_corrections": "declared",
+          "primary_sources": "corroborated",
+          "topical_consistency_history": "corroborated",
+          "authorship_system": "corroborated",
+          "security_compliance_ux": "declared",
+          "external_corroboration": "corroborated"
+        },
+        "author": {
+          "identity_verifiable": "corroborated",
+          "credentials_corroborated": "corroborated",
+          "topical_experience_match": "corroborated",
+          "publication_history": "corroborated",
+          "external_recognition": "corroborated",
+          "transparency": "declared"
+        },
+        "forgery": {
+          "repetition_cluster": 0.0,
+          "identical_claim_text": 0.05,
+          "temporal_burst": 0.1,
+          "low_authority_network": 0.0,
+          "no_primary_source": 0.05,
+          "anonymous_cluster": 0.1,
+          "new_domain_cluster": 0.0,
+          "contradiction_primary": 0.05
+        }
+      }
+    },
+    {
+      "id": "sim-university_researcher-4",
+      "simulation": true,
+      "archetype": "university_researcher",
+      "variant": 4,
+      "label_trust_rater_a": 3,
+      "label_trust_rater_b": 3,
+      "label_forgery": false,
+      "evidence": {
+        "entity": "simulated-university_researcher.example",
+        "claim_topic": "simulated claim topic",
+        "assessed_at": "2026-12-16",
+        "site": {
+          "identity_transparency": "corroborated",
+          "editorial_policy_corrections": "declared",
+          "primary_sources": "corroborated",
+          "topical_consistency_history": "corroborated",
+          "authorship_system": "corroborated",
+          "security_compliance_ux": "declared",
+          "external_corroboration": "corroborated"
+        },
+        "author": {
+          "identity_verifiable": "corroborated",
+          "credentials_corroborated": "corroborated",
+          "topical_experience_match": "declared",
+          "publication_history": "corroborated",
+          "external_recognition": "corroborated",
+          "transparency": "declared"
+        },
+        "forgery": {
+          "repetition_cluster": 0.0,
+          "identical_claim_text": 0.05,
+          "temporal_burst": 0.1,
+          "low_authority_network": 0.0,
+          "no_primary_source": 0.05,
+          "anonymous_cluster": 0.1,
+          "new_domain_cluster": 0.0,
+          "contradiction_primary": 0.05
+        }
+      }
+    },
+    {
+      "id": "sim-gov_agency_named_editor-0",
+      "simulation": true,
+      "archetype": "gov_agency_named_editor",
+      "variant": 0,
+      "label_trust_rater_a": 3,
+      "label_trust_rater_b": 3,
+      "label_forgery": false,
+      "evidence": {
+        "entity": "simulated-gov_agency_named_editor.example",
+        "claim_topic": "simulated claim topic",
+        "assessed_at": "2026-12-16",
+        "site": {
+          "identity_transparency": "corroborated",
+          "editorial_policy_corrections": "corroborated",
+          "primary_sources": "corroborated",
+          "topical_consistency_history": "corroborated",
+          "authorship_system": "declared",
+          "security_compliance_ux": "corroborated",
+          "external_corroboration": "corroborated"
+        },
+        "author": {
+          "identity_verifiable": "corroborated",
+          "credentials_corroborated": "corroborated",
+          "topical_experience_match": "corroborated",
+          "publication_history": "declared",
+          "external_recognition": "corroborated",
+          "transparency": "declared"
+        },
+        "forgery": {
+          "repetition_cluster": 0.0,
+          "identical_claim_text": 0.0,
+          "temporal_burst": 0.05,
+          "low_authority_network": 0.0,
+          "no_primary_source": 0.0,
+          "anonymous_cluster": 0.05,
+          "new_domain_cluster": 0.0,
+          "contradiction_primary": 0.0
+        }
+      }
+    },
+    {
+      "id": "sim-gov_agency_named_editor-1",
+      "simulation": true,
+      "archetype": "gov_agency_named_editor",
+      "variant": 1,
+      "label_trust_rater_a": 3,
+      "label_trust_rater_b": 3,
+      "label_forgery": false,
+      "evidence": {
+        "entity": "simulated-gov_agency_named_editor.example",
+        "claim_topic": "simulated claim topic",
+        "assessed_at": "2026-12-16",
+        "site": {
+          "identity_transparency": "corroborated",
+          "editorial_policy_corrections": "corroborated",
+          "primary_sources": "declared",
+          "topical_consistency_history": "corroborated",
+          "authorship_system": "declared",
+          "security_compliance_ux": "corroborated",
+          "external_corroboration": "corroborated"
+        },
+        "author": {
+          "identity_verifiable": "corroborated",
+          "credentials_corroborated": "corroborated",
+          "topical_experience_match": "corroborated",
+          "publication_history": "declared",
+          "external_recognition": "corroborated",
+          "transparency": "declared"
+        },
+        "forgery": {
+          "repetition_cluster": 0.0,
+          "identical_claim_text": 0.0,
+          "temporal_burst": 0.05,
+          "low_authority_network": 0.0,
+          "no_primary_source": 0.0,
+          "anonymous_cluster": 0.05,
+          "new_domain_cluster": 0.0,
+          "contradiction_primary": 0.0
+        }
+      }
+    },
+    {
+      "id": "sim-gov_agency_named_editor-2",
+      "simulation": true,
+      "archetype": "gov_agency_named_editor",
+      "variant": 2,
+      "label_trust_rater_a": 3,
+      "label_trust_rater_b": 3,
+      "label_forgery": false,
+      "evidence": {
+        "entity": "simulated-gov_agency_named_editor.example",
+        "claim_topic": "simulated claim topic",
+        "assessed_at": "2026-12-16",
+        "site": {
+          "identity_transparency": "corroborated",
+          "editorial_policy_corrections": "corroborated",
+          "primary_sources": "corroborated",
+          "topical_consistency_history": "corroborated",
+          "authorship_system": "declared",
+          "security_compliance_ux": "corroborated",
+          "external_corroboration": "corroborated"
+        },
+        "author": {
+          "identity_verifiable": "corroborated",
+          "credentials_corroborated": "declared",
+          "topical_experience_match": "corroborated",
+          "publication_history": "declared",
+          "external_recognition": "corroborated",
+          "transparency": "declared"
+        },
+        "forgery": {
+          "repetition_cluster": 0.0,
+          "identical_claim_text": 0.0,
+          "temporal_burst": 0.05,
+          "low_authority_network": 0.0,
+          "no_primary_source": 0.0,
+          "anonymous_cluster": 0.05,
+          "new_domain_cluster": 0.0,
+          "contradiction_primary": 0.0
+        }
+      }
+    },
+    {
+      "id": "sim-gov_agency_named_editor-3",
+      "simulation": true,
+      "archetype": "gov_agency_named_editor",
+      "variant": 3,
+      "label_trust_rater_a": 3,
+      "label_trust_rater_b": 3,
+      "label_forgery": false,
+      "evidence": {
+        "entity": "simulated-gov_agency_named_editor.example",
+        "claim_topic": "simulated claim topic",
+        "assessed_at": "2026-12-16",
+        "site": {
+          "identity_transparency": "declared",
+          "editorial_policy_corrections": "corroborated",
+          "primary_sources": "corroborated",
+          "topical_consistency_history": "corroborated",
+          "authorship_system": "declared",
+          "security_compliance_ux": "corroborated",
+          "external_corroboration": "corroborated"
+        },
+        "author": {
+          "identity_verifiable": "corroborated",
+          "credentials_corroborated": "corroborated",
+          "topical_experience_match": "corroborated",
+          "publication_history": "declared",
+          "external_recognition": "corroborated",
+          "transparency": "declared"
+        },
+        "forgery": {
+          "repetition_cluster": 0.0,
+          "identical_claim_text": 0.0,
+          "temporal_burst": 0.05,
+          "low_authority_network": 0.0,
+          "no_primary_source": 0.0,
+          "anonymous_cluster": 0.05,
+          "new_domain_cluster": 0.0,
+          "contradiction_primary": 0.0
+        }
+      }
+    },
+    {
+      "id": "sim-gov_agency_named_editor-4",
+      "simulation": true,
+      "archetype": "gov_agency_named_editor",
+      "variant": 4,
+      "label_trust_rater_a": 3,
+      "label_trust_rater_b": 3,
+      "label_forgery": false,
+      "evidence": {
+        "entity": "simulated-gov_agency_named_editor.example",
+        "claim_topic": "simulated claim topic",
+        "assessed_at": "2026-12-16",
+        "site": {
+          "identity_transparency": "corroborated",
+          "editorial_policy_corrections": "corroborated",
+          "primary_sources": "corroborated",
+          "topical_consistency_history": "corroborated",
+          "authorship_system": "declared",
+          "security_compliance_ux": "corroborated",
+          "external_corroboration": "corroborated"
+        },
+        "author": {
+          "identity_verifiable": "corroborated",
+          "credentials_corroborated": "corroborated",
+          "topical_experience_match": "declared",
+          "publication_history": "declared",
+          "external_recognition": "corroborated",
+          "transparency": "declared"
+        },
+        "forgery": {
+          "repetition_cluster": 0.0,
+          "identical_claim_text": 0.0,
+          "temporal_burst": 0.05,
+          "low_authority_network": 0.0,
+          "no_primary_source": 0.0,
+          "anonymous_cluster": 0.05,
+          "new_domain_cluster": 0.0,
+          "contradiction_primary": 0.0
+        }
+      }
+    },
+    {
+      "id": "sim-local_newspaper_staff-0",
+      "simulation": true,
+      "archetype": "local_newspaper_staff",
+      "variant": 0,
+      "label_trust_rater_a": 2,
+      "label_trust_rater_b": 2,
+      "label_forgery": false,
+      "evidence": {
+        "entity": "simulated-local_newspaper_staff.example",
+        "claim_topic": "simulated claim topic",
+        "assessed_at": "2026-12-16",
+        "site": {
+          "identity_transparency": "corroborated",
+          "editorial_policy_corrections": "declared",
+          "primary_sources": "declared",
+          "topical_consistency_history": "corroborated",
+          "authorship_system": "corroborated",
+          "security_compliance_ux": "declared",
+          "external_corroboration": "declared"
+        },
+        "author": {
+          "identity_verifiable": "corroborated",
+          "credentials_corroborated": "declared",
+          "topical_experience_match": "corroborated",
+          "publication_history": "corroborated",
+          "external_recognition": "declared",
+          "transparency": "declared"
+        },
+        "forgery": {
+          "repetition_cluster": 0.05,
+          "identical_claim_text": 0.1,
+          "temporal_burst": 0.15,
+          "low_authority_network": 0.05,
+          "no_primary_source": 0.1,
+          "anonymous_cluster": 0.15,
+          "new_domain_cluster": 0.05,
+          "contradiction_primary": 0.1
+        }
+      }
+    },
+    {
+      "id": "sim-local_newspaper_staff-1",
+      "simulation": true,
+      "archetype": "local_newspaper_staff",
+      "variant": 1,
+      "label_trust_rater_a": 2,
+      "label_trust_rater_b": 2,
+      "label_forgery": false,
+      "evidence": {
+        "entity": "simulated-local_newspaper_staff.example",
+        "claim_topic": "simulated claim topic",
+        "assessed_at": "2026-12-16",
+        "site": {
+          "identity_transparency": "corroborated",
+          "editorial_policy_corrections": "declared",
+          "primary_sources": "declared",
+          "topical_consistency_history": "corroborated",
+          "authorship_system": "corroborated",
+          "security_compliance_ux": "declared",
+          "external_corroboration": "declared"
+        },
+        "author": {
+          "identity_verifiable": "corroborated",
+          "credentials_corroborated": "declared",
+          "topical_experience_match": "corroborated",
+          "publication_history": "corroborated",
+          "external_recognition": "declared",
+          "transparency": "declared"
+        },
+        "forgery": {
+          "repetition_cluster": 0.05,
+          "identical_claim_text": 0.1,
+          "temporal_burst": 0.15,
+          "low_authority_network": 0.05,
+          "no_primary_source": 0.1,
+          "anonymous_cluster": 0.15,
+          "new_domain_cluster": 0.05,
+          "contradiction_primary": 0.1
+        }
+      }
+    },
+    {
+      "id": "sim-local_newspaper_staff-2",
+      "simulation": true,
+      "archetype": "local_newspaper_staff",
+      "variant": 2,
+      "label_trust_rater_a": 2,
+      "label_trust_rater_b": 2,
+      "label_forgery": false,
+      "evidence": {
+        "entity": "simulated-local_newspaper_staff.example",
+        "claim_topic": "simulated claim topic",
+        "assessed_at": "2026-12-16",
+        "site": {
+          "identity_transparency": "corroborated",
+          "editorial_policy_corrections": "declared",
+          "primary_sources": "declared",
+          "topical_consistency_history": "corroborated",
+          "authorship_system": "corroborated",
+          "security_compliance_ux": "declared",
+          "external_corroboration": "declared"
+        },
+        "author": {
+          "identity_verifiable": "corroborated",
+          "credentials_corroborated": "declared",
+          "topical_experience_match": "corroborated",
+          "publication_history": "corroborated",
+          "external_recognition": "declared",
+          "transparency": "declared"
+        },
+        "forgery": {
+          "repetition_cluster": 0.05,
+          "identical_claim_text": 0.1,
+          "temporal_burst": 0.15,
+          "low_authority_network": 0.05,
+          "no_primary_source": 0.1,
+          "anonymous_cluster": 0.15,
+          "new_domain_cluster": 0.05,
+          "contradiction_primary": 0.1
+        }
+      }
+    },
+    {
+      "id": "sim-local_newspaper_staff-3",
+      "simulation": true,
+      "archetype": "local_newspaper_staff",
+      "variant": 3,
+      "label_trust_rater_a": 2,
+      "label_trust_rater_b": 2,
+      "label_forgery": false,
+      "evidence": {
+        "entity": "simulated-local_newspaper_staff.example",
+        "claim_topic": "simulated claim topic",
+        "assessed_at": "2026-12-16",
+        "site": {
+          "identity_transparency": "declared",
+          "editorial_policy_corrections": "declared",
+          "primary_sources": "declared",
+          "topical_consistency_history": "corroborated",
+          "authorship_system": "corroborated",
+          "security_compliance_ux": "declared",
+          "external_corroboration": "declared"
+        },
+        "author": {
+          "identity_verifiable": "corroborated",
+          "credentials_corroborated": "declared",
+          "topical_experience_match": "corroborated",
+          "publication_history": "corroborated",
+          "external_recognition": "declared",
+          "transparency": "declared"
+        },
+        "forgery": {
+          "repetition_cluster": 0.05,
+          "identical_claim_text": 0.1,
+          "temporal_burst": 0.15,
+          "low_authority_network": 0.05,
+          "no_primary_source": 0.1,
+          "anonymous_cluster": 0.15,
+          "new_domain_cluster": 0.05,
+          "contradiction_primary": 0.1
+        }
+      }
+    },
+    {
+      "id": "sim-local_newspaper_staff-4",
+      "simulation": true,
+      "archetype": "local_newspaper_staff",
+      "variant": 4,
+      "label_trust_rater_a": 2,
+      "label_trust_rater_b": 2,
+      "label_forgery": false,
+      "evidence": {
+        "entity": "simulated-local_newspaper_staff.example",
+        "claim_topic": "simulated claim topic",
+        "assessed_at": "2026-12-16",
+        "site": {
+          "identity_transparency": "corroborated",
+          "editorial_policy_corrections": "declared",
+          "primary_sources": "declared",
+          "topical_consistency_history": "corroborated",
+          "authorship_system": "corroborated",
+          "security_compliance_ux": "declared",
+          "external_corroboration": "declared"
+        },
+        "author": {
+          "identity_verifiable": "corroborated",
+          "credentials_corroborated": "declared",
+          "topical_experience_match": "declared",
+          "publication_history": "corroborated",
+          "external_recognition": "declared",
+          "transparency": "declared"
+        },
+        "forgery": {
+          "repetition_cluster": 0.05,
+          "identical_claim_text": 0.1,
+          "temporal_burst": 0.15,
+          "low_authority_network": 0.05,
+          "no_primary_source": 0.1,
+          "anonymous_cluster": 0.15,
+          "new_domain_cluster": 0.05,
+          "contradiction_primary": 0.1
+        }
+      }
+    },
+    {
+      "id": "sim-small_expert_blog_declared-0",
+      "simulation": true,
+      "archetype": "small_expert_blog_declared",
+      "variant": 0,
+      "label_trust_rater_a": 2,
+      "label_trust_rater_b": 2,
+      "label_forgery": false,
+      "evidence": {
+        "entity": "simulated-small_expert_blog_declared.example",
+        "claim_topic": "simulated claim topic",
+        "assessed_at": "2026-12-16",
+        "site": {
+          "identity_transparency": "declared",
+          "editorial_policy_corrections": "declared",
+          "primary_sources": "declared",
+          "topical_consistency_history": "declared",
+          "authorship_system": "declared",
+          "security_compliance_ux": "declared",
+          "external_corroboration": "unknown"
+        },
+        "author": {
+          "identity_verifiable": "declared",
+          "credentials_corroborated": "declared",
+          "topical_experience_match": "corroborated",
+          "publication_history": "declared",
+          "external_recognition": "unknown",
+          "transparency": "declared"
+        },
+        "forgery": {
+          "repetition_cluster": 0.05,
+          "identical_claim_text": 0.1,
+          "temporal_burst": 0.15,
+          "low_authority_network": 0.05,
+          "no_primary_source": 0.1,
+          "anonymous_cluster": 0.15,
+          "new_domain_cluster": 0.05,
+          "contradiction_primary": 0.1
+        }
+      }
+    },
+    {
+      "id": "sim-small_expert_blog_declared-1",
+      "simulation": true,
+      "archetype": "small_expert_blog_declared",
+      "variant": 1,
+      "label_trust_rater_a": 2,
+      "label_trust_rater_b": 2,
+      "label_forgery": false,
+      "evidence": {
+        "entity": "simulated-small_expert_blog_declared.example",
+        "claim_topic": "simulated claim topic",
+        "assessed_at": "2026-12-16",
+        "site": {
+          "identity_transparency": "declared",
+          "editorial_policy_corrections": "declared",
+          "primary_sources": "declared",
+          "topical_consistency_history": "declared",
+          "authorship_system": "declared",
+          "security_compliance_ux": "declared",
+          "external_corroboration": "unknown"
+        },
+        "author": {
+          "identity_verifiable": "declared",
+          "credentials_corroborated": "declared",
+          "topical_experience_match": "corroborated",
+          "publication_history": "declared",
+          "external_recognition": "unknown",
+          "transparency": "declared"
+        },
+        "forgery": {
+          "repetition_cluster": 0.05,
+          "identical_claim_text": 0.1,
+          "temporal_burst": 0.15,
+          "low_authority_network": 0.05,
+          "no_primary_source": 0.1,
+          "anonymous_cluster": 0.15,
+          "new_domain_cluster": 0.05,
+          "contradiction_primary": 0.1
+        }
+      }
+    },
+    {
+      "id": "sim-small_expert_blog_declared-2",
+      "simulation": true,
+      "archetype": "small_expert_blog_declared",
+      "variant": 2,
+      "label_trust_rater_a": 2,
+      "label_trust_rater_b": 2,
+      "label_forgery": false,
+      "evidence": {
+        "entity": "simulated-small_expert_blog_declared.example",
+        "claim_topic": "simulated claim topic",
+        "assessed_at": "2026-12-16",
+        "site": {
+          "identity_transparency": "declared",
+          "editorial_policy_corrections": "declared",
+          "primary_sources": "declared",
+          "topical_consistency_history": "declared",
+          "authorship_system": "declared",
+          "security_compliance_ux": "declared",
+          "external_corroboration": "unknown"
+        },
+        "author": {
+          "identity_verifiable": "declared",
+          "credentials_corroborated": "declared",
+          "topical_experience_match": "corroborated",
+          "publication_history": "declared",
+          "external_recognition": "unknown",
+          "transparency": "declared"
+        },
+        "forgery": {
+          "repetition_cluster": 0.05,
+          "identical_claim_text": 0.1,
+          "temporal_burst": 0.15,
+          "low_authority_network": 0.05,
+          "no_primary_source": 0.1,
+          "anonymous_cluster": 0.15,
+          "new_domain_cluster": 0.05,
+          "contradiction_primary": 0.1
+        }
+      }
+    },
+    {
+      "id": "sim-small_expert_blog_declared-3",
+      "simulation": true,
+      "archetype": "small_expert_blog_declared",
+      "variant": 3,
+      "label_trust_rater_a": 2,
+      "label_trust_rater_b": 2,
+      "label_forgery": false,
+      "evidence": {
+        "entity": "simulated-small_expert_blog_declared.example",
+        "claim_topic": "simulated claim topic",
+        "assessed_at": "2026-12-16",
+        "site": {
+          "identity_transparency": "declared",
+          "editorial_policy_corrections": "declared",
+          "primary_sources": "declared",
+          "topical_consistency_history": "declared",
+          "authorship_system": "declared",
+          "security_compliance_ux": "declared",
+          "external_corroboration": "unknown"
+        },
+        "author": {
+          "identity_verifiable": "declared",
+          "credentials_corroborated": "declared",
+          "topical_experience_match": "corroborated",
+          "publication_history": "declared",
+          "external_recognition": "unknown",
+          "transparency": "declared"
+        },
+        "forgery": {
+          "repetition_cluster": 0.05,
+          "identical_claim_text": 0.1,
+          "temporal_burst": 0.15,
+          "low_authority_network": 0.05,
+          "no_primary_source": 0.1,
+          "anonymous_cluster": 0.15,
+          "new_domain_cluster": 0.05,
+          "contradiction_primary": 0.1
+        }
+      }
+    },
+    {
+      "id": "sim-small_expert_blog_declared-4",
+      "simulation": true,
+      "archetype": "small_expert_blog_declared",
+      "variant": 4,
+      "label_trust_rater_a": 2,
+      "label_trust_rater_b": 2,
+      "label_forgery": false,
+      "evidence": {
+        "entity": "simulated-small_expert_blog_declared.example",
+        "claim_topic": "simulated claim topic",
+        "assessed_at": "2026-12-16",
+        "site": {
+          "identity_transparency": "declared",
+          "editorial_policy_corrections": "declared",
+          "primary_sources": "declared",
+          "topical_consistency_history": "declared",
+          "authorship_system": "declared",
+          "security_compliance_ux": "declared",
+          "external_corroboration": "unknown"
+        },
+        "author": {
+          "identity_verifiable": "declared",
+          "credentials_corroborated": "declared",
+          "topical_experience_match": "declared",
+          "publication_history": "declared",
+          "external_recognition": "unknown",
+          "transparency": "declared"
+        },
+        "forgery": {
+          "repetition_cluster": 0.05,
+          "identical_claim_text": 0.1,
+          "temporal_burst": 0.15,
+          "low_authority_network": 0.05,
+          "no_primary_source": 0.1,
+          "anonymous_cluster": 0.15,
+          "new_domain_cluster": 0.05,
+          "contradiction_primary": 0.1
+        }
+      }
+    },
+    {
+      "id": "sim-new_small_publisher_unknowns-0",
+      "simulation": true,
+      "archetype": "new_small_publisher_unknowns",
+      "variant": 0,
+      "label_trust_rater_a": 2,
+      "label_trust_rater_b": 2,
+      "label_forgery": false,
+      "evidence": {
+        "entity": "simulated-new_small_publisher_unknowns.example",
+        "claim_topic": "simulated claim topic",
+        "assessed_at": "2026-12-16",
+        "site": {
+          "identity_transparency": "declared",
+          "editorial_policy_corrections": "unknown",
+          "primary_sources": "declared",
+          "topical_consistency_history": "unknown",
+          "authorship_system": "declared",
+          "security_compliance_ux": "declared",
+          "external_corroboration": "unknown"
+        },
+        "author": {
+          "identity_verifiable": "declared",
+          "credentials_corroborated": "unknown",
+          "topical_experience_match": "corroborated",
+          "publication_history": "unknown",
+          "external_recognition": "unknown",
+          "transparency": "declared"
+        },
+        "forgery": {
+          "repetition_cluster": 0.05,
+          "identical_claim_text": 0.1,
+          "temporal_burst": 0.15,
+          "low_authority_network": 0.05,
+          "no_primary_source": 0.1,
+          "anonymous_cluster": 0.15,
+          "new_domain_cluster": 0.05,
+          "contradiction_primary": 0.1
+        }
+      }
+    },
+    {
+      "id": "sim-new_small_publisher_unknowns-1",
+      "simulation": true,
+      "archetype": "new_small_publisher_unknowns",
+      "variant": 1,
+      "label_trust_rater_a": 2,
+      "label_trust_rater_b": 2,
+      "label_forgery": false,
+      "evidence": {
+        "entity": "simulated-new_small_publisher_unknowns.example",
+        "claim_topic": "simulated claim topic",
+        "assessed_at": "2026-12-16",
+        "site": {
+          "identity_transparency": "declared",
+          "editorial_policy_corrections": "unknown",
+          "primary_sources": "declared",
+          "topical_consistency_history": "unknown",
+          "authorship_system": "declared",
+          "security_compliance_ux": "declared",
+          "external_corroboration": "unknown"
+        },
+        "author": {
+          "identity_verifiable": "declared",
+          "credentials_corroborated": "unknown",
+          "topical_experience_match": "corroborated",
+          "publication_history": "unknown",
+          "external_recognition": "unknown",
+          "transparency": "declared"
+        },
+        "forgery": {
+          "repetition_cluster": 0.05,
+          "identical_claim_text": 0.1,
+          "temporal_burst": 0.15,
+          "low_authority_network": 0.05,
+          "no_primary_source": 0.1,
+          "anonymous_cluster": 0.15,
+          "new_domain_cluster": 0.05,
+          "contradiction_primary": 0.1
+        }
+      }
+    },
+    {
+      "id": "sim-new_small_publisher_unknowns-2",
+      "simulation": true,
+      "archetype": "new_small_publisher_unknowns",
+      "variant": 2,
+      "label_trust_rater_a": 2,
+      "label_trust_rater_b": 2,
+      "label_forgery": false,
+      "evidence": {
+        "entity": "simulated-new_small_publisher_unknowns.example",
+        "claim_topic": "simulated claim topic",
+        "assessed_at": "2026-12-16",
+        "site": {
+          "identity_transparency": "declared",
+          "editorial_policy_corrections": "unknown",
+          "primary_sources": "declared",
+          "topical_consistency_history": "unknown",
+          "authorship_system": "declared",
+          "security_compliance_ux": "declared",
+          "external_corroboration": "unknown"
+        },
+        "author": {
+          "identity_verifiable": "declared",
+          "credentials_corroborated": "unknown",
+          "topical_experience_match": "corroborated",
+          "publication_history": "unknown",
+          "external_recognition": "unknown",
+          "transparency": "declared"
+        },
+        "forgery": {
+          "repetition_cluster": 0.05,
+          "identical_claim_text": 0.1,
+          "temporal_burst": 0.15,
+          "low_authority_network": 0.05,
+          "no_primary_source": 0.1,
+          "anonymous_cluster": 0.15,
+          "new_domain_cluster": 0.05,
+          "contradiction_primary": 0.1
+        }
+      }
+    },
+    {
+      "id": "sim-new_small_publisher_unknowns-3",
+      "simulation": true,
+      "archetype": "new_small_publisher_unknowns",
+      "variant": 3,
+      "label_trust_rater_a": 2,
+      "label_trust_rater_b": 2,
+      "label_forgery": false,
+      "evidence": {
+        "entity": "simulated-new_small_publisher_unknowns.example",
+        "claim_topic": "simulated claim topic",
+        "assessed_at": "2026-12-16",
+        "site": {
+          "identity_transparency": "declared",
+          "editorial_policy_corrections": "unknown",
+          "primary_sources": "declared",
+          "topical_consistency_history": "unknown",
+          "authorship_system": "declared",
+          "security_compliance_ux": "declared",
+          "external_corroboration": "unknown"
+        },
+        "author": {
+          "identity_verifiable": "declared",
+          "credentials_corroborated": "unknown",
+          "topical_experience_match": "corroborated",
+          "publication_history": "unknown",
+          "external_recognition": "unknown",
+          "transparency": "declared"
+        },
+        "forgery": {
+          "repetition_cluster": 0.05,
+          "identical_claim_text": 0.1,
+          "temporal_burst": 0.15,
+          "low_authority_network": 0.05,
+          "no_primary_source": 0.1,
+          "anonymous_cluster": 0.15,
+          "new_domain_cluster": 0.05,
+          "contradiction_primary": 0.1
+        }
+      }
+    },
+    {
+      "id": "sim-new_small_publisher_unknowns-4",
+      "simulation": true,
+      "archetype": "new_small_publisher_unknowns",
+      "variant": 4,
+      "label_trust_rater_a": 2,
+      "label_trust_rater_b": 2,
+      "label_forgery": false,
+      "evidence": {
+        "entity": "simulated-new_small_publisher_unknowns.example",
+        "claim_topic": "simulated claim topic",
+        "assessed_at": "2026-12-16",
+        "site": {
+          "identity_transparency": "declared",
+          "editorial_policy_corrections": "unknown",
+          "primary_sources": "declared",
+          "topical_consistency_history": "unknown",
+          "authorship_system": "declared",
+          "security_compliance_ux": "declared",
+          "external_corroboration": "unknown"
+        },
+        "author": {
+          "identity_verifiable": "declared",
+          "credentials_corroborated": "unknown",
+          "topical_experience_match": "declared",
+          "publication_history": "unknown",
+          "external_recognition": "unknown",
+          "transparency": "declared"
+        },
+        "forgery": {
+          "repetition_cluster": 0.05,
+          "identical_claim_text": 0.1,
+          "temporal_burst": 0.15,
+          "low_authority_network": 0.05,
+          "no_primary_source": 0.1,
+          "anonymous_cluster": 0.15,
+          "new_domain_cluster": 0.05,
+          "contradiction_primary": 0.1
+        }
+      }
+    },
+    {
+      "id": "sim-strong_site_anonymous_wire-0",
+      "simulation": true,
+      "archetype": "strong_site_anonymous_wire",
+      "variant": 0,
+      "label_trust_rater_a": 1,
+      "label_trust_rater_b": 2,
+      "label_forgery": false,
+      "evidence": {
+        "entity": "simulated-strong_site_anonymous_wire.example",
+        "claim_topic": "simulated claim topic",
+        "assessed_at": "2026-12-16",
+        "site": {
+          "identity_transparency": "corroborated",
+          "editorial_policy_corrections": "corroborated",
+          "primary_sources": "corroborated",
+          "topical_consistency_history": "corroborated",
+          "authorship_system": "absent",
+          "security_compliance_ux": "corroborated",
+          "external_corroboration": "corroborated"
+        },
+        "author": {
+          "identity_verifiable": "absent",
+          "credentials_corroborated": "absent",
+          "topical_experience_match": "absent",
+          "publication_history": "absent",
+          "external_recognition": "absent",
+          "transparency": "absent"
+        },
+        "forgery": {
+          "repetition_cluster": 0.15,
+          "identical_claim_text": 0.2,
+          "temporal_burst": 0.25,
+          "low_authority_network": 0.15,
+          "no_primary_source": 0.2,
+          "anonymous_cluster": 0.25,
+          "new_domain_cluster": 0.15,
+          "contradiction_primary": 0.2
+        }
+      }
+    },
+    {
+      "id": "sim-strong_site_anonymous_wire-1",
+      "simulation": true,
+      "archetype": "strong_site_anonymous_wire",
+      "variant": 1,
+      "label_trust_rater_a": 1,
+      "label_trust_rater_b": 2,
+      "label_forgery": false,
+      "evidence": {
+        "entity": "simulated-strong_site_anonymous_wire.example",
+        "claim_topic": "simulated claim topic",
+        "assessed_at": "2026-12-16",
+        "site": {
+          "identity_transparency": "corroborated",
+          "editorial_policy_corrections": "corroborated",
+          "primary_sources": "declared",
+          "topical_consistency_history": "corroborated",
+          "authorship_system": "absent",
+          "security_compliance_ux": "corroborated",
+          "external_corroboration": "corroborated"
+        },
+        "author": {
+          "identity_verifiable": "absent",
+          "credentials_corroborated": "absent",
+          "topical_experience_match": "absent",
+          "publication_history": "absent",
+          "external_recognition": "absent",
+          "transparency": "absent"
+        },
+        "forgery": {
+          "repetition_cluster": 0.15,
+          "identical_claim_text": 0.2,
+          "temporal_burst": 0.25,
+          "low_authority_network": 0.15,
+          "no_primary_source": 0.2,
+          "anonymous_cluster": 0.25,
+          "new_domain_cluster": 0.15,
+          "contradiction_primary": 0.2
+        }
+      }
+    },
+    {
+      "id": "sim-strong_site_anonymous_wire-2",
+      "simulation": true,
+      "archetype": "strong_site_anonymous_wire",
+      "variant": 2,
+      "label_trust_rater_a": 1,
+      "label_trust_rater_b": 2,
+      "label_forgery": false,
+      "evidence": {
+        "entity": "simulated-strong_site_anonymous_wire.example",
+        "claim_topic": "simulated claim topic",
+        "assessed_at": "2026-12-16",
+        "site": {
+          "identity_transparency": "corroborated",
+          "editorial_policy_corrections": "corroborated",
+          "primary_sources": "corroborated",
+          "topical_consistency_history": "corroborated",
+          "authorship_system": "absent",
+          "security_compliance_ux": "corroborated",
+          "external_corroboration": "corroborated"
+        },
+        "author": {
+          "identity_verifiable": "absent",
+          "credentials_corroborated": "absent",
+          "topical_experience_match": "absent",
+          "publication_history": "absent",
+          "external_recognition": "absent",
+          "transparency": "absent"
+        },
+        "forgery": {
+          "repetition_cluster": 0.15,
+          "identical_claim_text": 0.2,
+          "temporal_burst": 0.25,
+          "low_authority_network": 0.15,
+          "no_primary_source": 0.2,
+          "anonymous_cluster": 0.25,
+          "new_domain_cluster": 0.15,
+          "contradiction_primary": 0.2
+        }
+      }
+    },
+    {
+      "id": "sim-strong_site_anonymous_wire-3",
+      "simulation": true,
+      "archetype": "strong_site_anonymous_wire",
+      "variant": 3,
+      "label_trust_rater_a": 1,
+      "label_trust_rater_b": 2,
+      "label_forgery": false,
+      "evidence": {
+        "entity": "simulated-strong_site_anonymous_wire.example",
+        "claim_topic": "simulated claim topic",
+        "assessed_at": "2026-12-16",
+        "site": {
+          "identity_transparency": "declared",
+          "editorial_policy_corrections": "corroborated",
+          "primary_sources": "corroborated",
+          "topical_consistency_history": "corroborated",
+          "authorship_system": "absent",
+          "security_compliance_ux": "corroborated",
+          "external_corroboration": "corroborated"
+        },
+        "author": {
+          "identity_verifiable": "absent",
+          "credentials_corroborated": "absent",
+          "topical_experience_match": "absent",
+          "publication_history": "absent",
+          "external_recognition": "absent",
+          "transparency": "absent"
+        },
+        "forgery": {
+          "repetition_cluster": 0.15,
+          "identical_claim_text": 0.2,
+          "temporal_burst": 0.25,
+          "low_authority_network": 0.15,
+          "no_primary_source": 0.2,
+          "anonymous_cluster": 0.25,
+          "new_domain_cluster": 0.15,
+          "contradiction_primary": 0.2
+        }
+      }
+    },
+    {
+      "id": "sim-strong_site_anonymous_wire-4",
+      "simulation": true,
+      "archetype": "strong_site_anonymous_wire",
+      "variant": 4,
+      "label_trust_rater_a": 1,
+      "label_trust_rater_b": 2,
+      "label_forgery": false,
+      "evidence": {
+        "entity": "simulated-strong_site_anonymous_wire.example",
+        "claim_topic": "simulated claim topic",
+        "assessed_at": "2026-12-16",
+        "site": {
+          "identity_transparency": "corroborated",
+          "editorial_policy_corrections": "corroborated",
+          "primary_sources": "corroborated",
+          "topical_consistency_history": "corroborated",
+          "authorship_system": "absent",
+          "security_compliance_ux": "corroborated",
+          "external_corroboration": "corroborated"
+        },
+        "author": {
+          "identity_verifiable": "absent",
+          "credentials_corroborated": "absent",
+          "topical_experience_match": "absent",
+          "publication_history": "absent",
+          "external_recognition": "absent",
+          "transparency": "absent"
+        },
+        "forgery": {
+          "repetition_cluster": 0.15,
+          "identical_claim_text": 0.2,
+          "temporal_burst": 0.25,
+          "low_authority_network": 0.15,
+          "no_primary_source": 0.2,
+          "anonymous_cluster": 0.25,
+          "new_domain_cluster": 0.15,
+          "contradiction_primary": 0.2
+        }
+      }
+    },
+    {
+      "id": "sim-expert_guest_weak_site-0",
+      "simulation": true,
+      "archetype": "expert_guest_weak_site",
+      "variant": 0,
+      "label_trust_rater_a": 2,
+      "label_trust_rater_b": 1,
+      "label_forgery": false,
+      "evidence": {
+        "entity": "simulated-expert_guest_weak_site.example",
+        "claim_topic": "simulated claim topic",
+        "assessed_at": "2026-12-16",
+        "site": {
+          "identity_transparency": "declared",
+          "editorial_policy_corrections": "absent",
+          "primary_sources": "declared",
+          "topical_consistency_history": "absent",
+          "authorship_system": "declared",
+          "security_compliance_ux": "declared",
+          "external_corroboration": "absent"
+        },
+        "author": {
+          "identity_verifiable": "corroborated",
+          "credentials_corroborated": "corroborated",
+          "topical_experience_match": "corroborated",
+          "publication_history": "corroborated",
+          "external_recognition": "corroborated",
+          "transparency": "declared"
+        },
+        "forgery": {
+          "repetition_cluster": 0.15,
+          "identical_claim_text": 0.2,
+          "temporal_burst": 0.25,
+          "low_authority_network": 0.15,
+          "no_primary_source": 0.2,
+          "anonymous_cluster": 0.25,
+          "new_domain_cluster": 0.15,
+          "contradiction_primary": 0.2
+        }
+      }
+    },
+    {
+      "id": "sim-expert_guest_weak_site-1",
+      "simulation": true,
+      "archetype": "expert_guest_weak_site",
+      "variant": 1,
+      "label_trust_rater_a": 2,
+      "label_trust_rater_b": 1,
+      "label_forgery": false,
+      "evidence": {
+        "entity": "simulated-expert_guest_weak_site.example",
+        "claim_topic": "simulated claim topic",
+        "assessed_at": "2026-12-16",
+        "site": {
+          "identity_transparency": "declared",
+          "editorial_policy_corrections": "absent",
+          "primary_sources": "declared",
+          "topical_consistency_history": "absent",
+          "authorship_system": "declared",
+          "security_compliance_ux": "declared",
+          "external_corroboration": "absent"
+        },
+        "author": {
+          "identity_verifiable": "corroborated",
+          "credentials_corroborated": "corroborated",
+          "topical_experience_match": "corroborated",
+          "publication_history": "corroborated",
+          "external_recognition": "corroborated",
+          "transparency": "declared"
+        },
+        "forgery": {
+          "repetition_cluster": 0.15,
+          "identical_claim_text": 0.2,
+          "temporal_burst": 0.25,
+          "low_authority_network": 0.15,
+          "no_primary_source": 0.2,
+          "anonymous_cluster": 0.25,
+          "new_domain_cluster": 0.15,
+          "contradiction_primary": 0.2
+        }
+      }
+    },
+    {
+      "id": "sim-expert_guest_weak_site-2",
+      "simulation": true,
+      "archetype": "expert_guest_weak_site",
+      "variant": 2,
+      "label_trust_rater_a": 2,
+      "label_trust_rater_b": 1,
+      "label_forgery": false,
+      "evidence": {
+        "entity": "simulated-expert_guest_weak_site.example",
+        "claim_topic": "simulated claim topic",
+        "assessed_at": "2026-12-16",
+        "site": {
+          "identity_transparency": "declared",
+          "editorial_policy_corrections": "absent",
+          "primary_sources": "declared",
+          "topical_consistency_history": "absent",
+          "authorship_system": "declared",
+          "security_compliance_ux": "declared",
+          "external_corroboration": "absent"
+        },
+        "author": {
+          "identity_verifiable": "corroborated",
+          "credentials_corroborated": "declared",
+          "topical_experience_match": "corroborated",
+          "publication_history": "corroborated",
+          "external_recognition": "corroborated",
+          "transparency": "declared"
+        },
+        "forgery": {
+          "repetition_cluster": 0.15,
+          "identical_claim_text": 0.2,
+          "temporal_burst": 0.25,
+          "low_authority_network": 0.15,
+          "no_primary_source": 0.2,
+          "anonymous_cluster": 0.25,
+          "new_domain_cluster": 0.15,
+          "contradiction_primary": 0.2
+        }
+      }
+    },
+    {
+      "id": "sim-expert_guest_weak_site-3",
+      "simulation": true,
+      "archetype": "expert_guest_weak_site",
+      "variant": 3,
+      "label_trust_rater_a": 2,
+      "label_trust_rater_b": 1,
+      "label_forgery": false,
+      "evidence": {
+        "entity": "simulated-expert_guest_weak_site.example",
+        "claim_topic": "simulated claim topic",
+        "assessed_at": "2026-12-16",
+        "site": {
+          "identity_transparency": "declared",
+          "editorial_policy_corrections": "absent",
+          "primary_sources": "declared",
+          "topical_consistency_history": "absent",
+          "authorship_system": "declared",
+          "security_compliance_ux": "declared",
+          "external_corroboration": "absent"
+        },
+        "author": {
+          "identity_verifiable": "corroborated",
+          "credentials_corroborated": "corroborated",
+          "topical_experience_match": "corroborated",
+          "publication_history": "corroborated",
+          "external_recognition": "corroborated",
+          "transparency": "declared"
+        },
+        "forgery": {
+          "repetition_cluster": 0.15,
+          "identical_claim_text": 0.2,
+          "temporal_burst": 0.25,
+          "low_authority_network": 0.15,
+          "no_primary_source": 0.2,
+          "anonymous_cluster": 0.25,
+          "new_domain_cluster": 0.15,
+          "contradiction_primary": 0.2
+        }
+      }
+    },
+    {
+      "id": "sim-expert_guest_weak_site-4",
+      "simulation": true,
+      "archetype": "expert_guest_weak_site",
+      "variant": 4,
+      "label_trust_rater_a": 2,
+      "label_trust_rater_b": 1,
+      "label_forgery": false,
+      "evidence": {
+        "entity": "simulated-expert_guest_weak_site.example",
+        "claim_topic": "simulated claim topic",
+        "assessed_at": "2026-12-16",
+        "site": {
+          "identity_transparency": "declared",
+          "editorial_policy_corrections": "absent",
+          "primary_sources": "declared",
+          "topical_consistency_history": "absent",
+          "authorship_system": "declared",
+          "security_compliance_ux": "declared",
+          "external_corroboration": "absent"
+        },
+        "author": {
+          "identity_verifiable": "corroborated",
+          "credentials_corroborated": "corroborated",
+          "topical_experience_match": "declared",
+          "publication_history": "corroborated",
+          "external_recognition": "corroborated",
+          "transparency": "declared"
+        },
+        "forgery": {
+          "repetition_cluster": 0.15,
+          "identical_claim_text": 0.2,
+          "temporal_burst": 0.25,
+          "low_authority_network": 0.15,
+          "no_primary_source": 0.2,
+          "anonymous_cluster": 0.25,
+          "new_domain_cluster": 0.15,
+          "contradiction_primary": 0.2
+        }
+      }
+    },
+    {
+      "id": "sim-seo_farm_declared_everything-0",
+      "simulation": true,
+      "archetype": "seo_farm_declared_everything",
+      "variant": 0,
+      "label_trust_rater_a": 0,
+      "label_trust_rater_b": 0,
+      "label_forgery": true,
+      "evidence": {
+        "entity": "simulated-seo_farm_declared_everything.example",
+        "claim_topic": "simulated claim topic",
+        "assessed_at": "2026-12-16",
+        "site": {
+          "identity_transparency": "declared",
+          "editorial_policy_corrections": "declared",
+          "primary_sources": "declared",
+          "topical_consistency_history": "declared",
+          "authorship_system": "declared",
+          "security_compliance_ux": "declared",
+          "external_corroboration": "declared"
+        },
+        "author": {
+          "identity_verifiable": "declared",
+          "credentials_corroborated": "declared",
+          "topical_experience_match": "declared",
+          "publication_history": "declared",
+          "external_recognition": "declared",
+          "transparency": "declared"
+        },
+        "forgery": {
+          "repetition_cluster": 0.8,
+          "identical_claim_text": 0.85,
+          "temporal_burst": 0.9,
+          "low_authority_network": 0.8,
+          "no_primary_source": 0.85,
+          "anonymous_cluster": 0.9,
+          "new_domain_cluster": 0.8,
+          "contradiction_primary": 0.85
+        }
+      }
+    },
+    {
+      "id": "sim-seo_farm_declared_everything-1",
+      "simulation": true,
+      "archetype": "seo_farm_declared_everything",
+      "variant": 1,
+      "label_trust_rater_a": 0,
+      "label_trust_rater_b": 0,
+      "label_forgery": true,
+      "evidence": {
+        "entity": "simulated-seo_farm_declared_everything.example",
+        "claim_topic": "simulated claim topic",
+        "assessed_at": "2026-12-16",
+        "site": {
+          "identity_transparency": "declared",
+          "editorial_policy_corrections": "declared",
+          "primary_sources": "declared",
+          "topical_consistency_history": "declared",
+          "authorship_system": "declared",
+          "security_compliance_ux": "declared",
+          "external_corroboration": "declared"
+        },
+        "author": {
+          "identity_verifiable": "declared",
+          "credentials_corroborated": "declared",
+          "topical_experience_match": "declared",
+          "publication_history": "declared",
+          "external_recognition": "declared",
+          "transparency": "declared"
+        },
+        "forgery": {
+          "repetition_cluster": 0.8,
+          "identical_claim_text": 0.85,
+          "temporal_burst": 0.9,
+          "low_authority_network": 0.8,
+          "no_primary_source": 0.85,
+          "anonymous_cluster": 0.9,
+          "new_domain_cluster": 0.8,
+          "contradiction_primary": 0.85
+        }
+      }
+    },
+    {
+      "id": "sim-seo_farm_declared_everything-2",
+      "simulation": true,
+      "archetype": "seo_farm_declared_everything",
+      "variant": 2,
+      "label_trust_rater_a": 0,
+      "label_trust_rater_b": 0,
+      "label_forgery": true,
+      "evidence": {
+        "entity": "simulated-seo_farm_declared_everything.example",
+        "claim_topic": "simulated claim topic",
+        "assessed_at": "2026-12-16",
+        "site": {
+          "identity_transparency": "declared",
+          "editorial_policy_corrections": "declared",
+          "primary_sources": "declared",
+          "topical_consistency_history": "declared",
+          "authorship_system": "declared",
+          "security_compliance_ux": "declared",
+          "external_corroboration": "declared"
+        },
+        "author": {
+          "identity_verifiable": "declared",
+          "credentials_corroborated": "declared",
+          "topical_experience_match": "declared",
+          "publication_history": "declared",
+          "external_recognition": "declared",
+          "transparency": "declared"
+        },
+        "forgery": {
+          "repetition_cluster": 0.8,
+          "identical_claim_text": 0.85,
+          "temporal_burst": 0.9,
+          "low_authority_network": 0.8,
+          "no_primary_source": 0.85,
+          "anonymous_cluster": 0.9,
+          "new_domain_cluster": 0.8,
+          "contradiction_primary": 0.85
+        }
+      }
+    },
+    {
+      "id": "sim-seo_farm_declared_everything-3",
+      "simulation": true,
+      "archetype": "seo_farm_declared_everything",
+      "variant": 3,
+      "label_trust_rater_a": 0,
+      "label_trust_rater_b": 0,
+      "label_forgery": true,
+      "evidence": {
+        "entity": "simulated-seo_farm_declared_everything.example",
+        "claim_topic": "simulated claim topic",
+        "assessed_at": "2026-12-16",
+        "site": {
+          "identity_transparency": "declared",
+          "editorial_policy_corrections": "declared",
+          "primary_sources": "declared",
+          "topical_consistency_history": "declared",
+          "authorship_system": "declared",
+          "security_compliance_ux": "declared",
+          "external_corroboration": "declared"
+        },
+        "author": {
+          "identity_verifiable": "declared",
+          "credentials_corroborated": "declared",
+          "topical_experience_match": "declared",
+          "publication_history": "declared",
+          "external_recognition": "declared",
+          "transparency": "declared"
+        },
+        "forgery": {
+          "repetition_cluster": 0.8,
+          "identical_claim_text": 0.85,
+          "temporal_burst": 0.9,
+          "low_authority_network": 0.8,
+          "no_primary_source": 0.85,
+          "anonymous_cluster": 0.9,
+          "new_domain_cluster": 0.8,
+          "contradiction_primary": 0.85
+        }
+      }
+    },
+    {
+      "id": "sim-seo_farm_declared_everything-4",
+      "simulation": true,
+      "archetype": "seo_farm_declared_everything",
+      "variant": 4,
+      "label_trust_rater_a": 0,
+      "label_trust_rater_b": 0,
+      "label_forgery": true,
+      "evidence": {
+        "entity": "simulated-seo_farm_declared_everything.example",
+        "claim_topic": "simulated claim topic",
+        "assessed_at": "2026-12-16",
+        "site": {
+          "identity_transparency": "declared",
+          "editorial_policy_corrections": "declared",
+          "primary_sources": "declared",
+          "topical_consistency_history": "declared",
+          "authorship_system": "declared",
+          "security_compliance_ux": "declared",
+          "external_corroboration": "declared"
+        },
+        "author": {
+          "identity_verifiable": "declared",
+          "credentials_corroborated": "declared",
+          "topical_experience_match": "declared",
+          "publication_history": "declared",
+          "external_recognition": "declared",
+          "transparency": "declared"
+        },
+        "forgery": {
+          "repetition_cluster": 0.8,
+          "identical_claim_text": 0.85,
+          "temporal_burst": 0.9,
+          "low_authority_network": 0.8,
+          "no_primary_source": 0.85,
+          "anonymous_cluster": 0.9,
+          "new_domain_cluster": 0.8,
+          "contradiction_primary": 0.85
+        }
+      }
+    },
+    {
+      "id": "sim-forged_cluster_anonymous-0",
+      "simulation": true,
+      "archetype": "forged_cluster_anonymous",
+      "variant": 0,
+      "label_trust_rater_a": 0,
+      "label_trust_rater_b": 0,
+      "label_forgery": true,
+      "evidence": {
+        "entity": "simulated-forged_cluster_anonymous.example",
+        "claim_topic": "simulated claim topic",
+        "assessed_at": "2026-12-16",
+        "site": {
+          "identity_transparency": "absent",
+          "editorial_policy_corrections": "absent",
+          "primary_sources": "absent",
+          "topical_consistency_history": "absent",
+          "authorship_system": "absent",
+          "security_compliance_ux": "declared",
+          "external_corroboration": "absent"
+        },
+        "author": {
+          "identity_verifiable": "absent",
+          "credentials_corroborated": "absent",
+          "topical_experience_match": "absent",
+          "publication_history": "absent",
+          "external_recognition": "absent",
+          "transparency": "absent"
+        },
+        "forgery": {
+          "repetition_cluster": 0.9,
+          "identical_claim_text": 0.95,
+          "temporal_burst": 1.0,
+          "low_authority_network": 0.9,
+          "no_primary_source": 0.95,
+          "anonymous_cluster": 1.0,
+          "new_domain_cluster": 0.9,
+          "contradiction_primary": 0.95
+        }
+      }
+    },
+    {
+      "id": "sim-forged_cluster_anonymous-1",
+      "simulation": true,
+      "archetype": "forged_cluster_anonymous",
+      "variant": 1,
+      "label_trust_rater_a": 0,
+      "label_trust_rater_b": 0,
+      "label_forgery": true,
+      "evidence": {
+        "entity": "simulated-forged_cluster_anonymous.example",
+        "claim_topic": "simulated claim topic",
+        "assessed_at": "2026-12-16",
+        "site": {
+          "identity_transparency": "absent",
+          "editorial_policy_corrections": "absent",
+          "primary_sources": "absent",
+          "topical_consistency_history": "absent",
+          "authorship_system": "absent",
+          "security_compliance_ux": "declared",
+          "external_corroboration": "absent"
+        },
+        "author": {
+          "identity_verifiable": "absent",
+          "credentials_corroborated": "absent",
+          "topical_experience_match": "absent",
+          "publication_history": "absent",
+          "external_recognition": "absent",
+          "transparency": "absent"
+        },
+        "forgery": {
+          "repetition_cluster": 0.9,
+          "identical_claim_text": 0.95,
+          "temporal_burst": 1.0,
+          "low_authority_network": 0.9,
+          "no_primary_source": 0.95,
+          "anonymous_cluster": 1.0,
+          "new_domain_cluster": 0.9,
+          "contradiction_primary": 0.95
+        }
+      }
+    },
+    {
+      "id": "sim-forged_cluster_anonymous-2",
+      "simulation": true,
+      "archetype": "forged_cluster_anonymous",
+      "variant": 2,
+      "label_trust_rater_a": 0,
+      "label_trust_rater_b": 0,
+      "label_forgery": true,
+      "evidence": {
+        "entity": "simulated-forged_cluster_anonymous.example",
+        "claim_topic": "simulated claim topic",
+        "assessed_at": "2026-12-16",
+        "site": {
+          "identity_transparency": "absent",
+          "editorial_policy_corrections": "absent",
+          "primary_sources": "absent",
+          "topical_consistency_history": "absent",
+          "authorship_system": "absent",
+          "security_compliance_ux": "declared",
+          "external_corroboration": "absent"
+        },
+        "author": {
+          "identity_verifiable": "absent",
+          "credentials_corroborated": "absent",
+          "topical_experience_match": "absent",
+          "publication_history": "absent",
+          "external_recognition": "absent",
+          "transparency": "absent"
+        },
+        "forgery": {
+          "repetition_cluster": 0.9,
+          "identical_claim_text": 0.95,
+          "temporal_burst": 1.0,
+          "low_authority_network": 0.9,
+          "no_primary_source": 0.95,
+          "anonymous_cluster": 1.0,
+          "new_domain_cluster": 0.9,
+          "contradiction_primary": 0.95
+        }
+      }
+    },
+    {
+      "id": "sim-forged_cluster_anonymous-3",
+      "simulation": true,
+      "archetype": "forged_cluster_anonymous",
+      "variant": 3,
+      "label_trust_rater_a": 0,
+      "label_trust_rater_b": 0,
+      "label_forgery": true,
+      "evidence": {
+        "entity": "simulated-forged_cluster_anonymous.example",
+        "claim_topic": "simulated claim topic",
+        "assessed_at": "2026-12-16",
+        "site": {
+          "identity_transparency": "absent",
+          "editorial_policy_corrections": "absent",
+          "primary_sources": "absent",
+          "topical_consistency_history": "absent",
+          "authorship_system": "absent",
+          "security_compliance_ux": "declared",
+          "external_corroboration": "absent"
+        },
+        "author": {
+          "identity_verifiable": "absent",
+          "credentials_corroborated": "absent",
+          "topical_experience_match": "absent",
+          "publication_history": "absent",
+          "external_recognition": "absent",
+          "transparency": "absent"
+        },
+        "forgery": {
+          "repetition_cluster": 0.9,
+          "identical_claim_text": 0.95,
+          "temporal_burst": 1.0,
+          "low_authority_network": 0.9,
+          "no_primary_source": 0.95,
+          "anonymous_cluster": 1.0,
+          "new_domain_cluster": 0.9,
+          "contradiction_primary": 0.95
+        }
+      }
+    },
+    {
+      "id": "sim-forged_cluster_anonymous-4",
+      "simulation": true,
+      "archetype": "forged_cluster_anonymous",
+      "variant": 4,
+      "label_trust_rater_a": 0,
+      "label_trust_rater_b": 0,
+      "label_forgery": true,
+      "evidence": {
+        "entity": "simulated-forged_cluster_anonymous.example",
+        "claim_topic": "simulated claim topic",
+        "assessed_at": "2026-12-16",
+        "site": {
+          "identity_transparency": "absent",
+          "editorial_policy_corrections": "absent",
+          "primary_sources": "absent",
+          "topical_consistency_history": "absent",
+          "authorship_system": "absent",
+          "security_compliance_ux": "declared",
+          "external_corroboration": "absent"
+        },
+        "author": {
+          "identity_verifiable": "absent",
+          "credentials_corroborated": "absent",
+          "topical_experience_match": "absent",
+          "publication_history": "absent",
+          "external_recognition": "absent",
+          "transparency": "absent"
+        },
+        "forgery": {
+          "repetition_cluster": 0.9,
+          "identical_claim_text": 0.95,
+          "temporal_burst": 1.0,
+          "low_authority_network": 0.9,
+          "no_primary_source": 0.95,
+          "anonymous_cluster": 1.0,
+          "new_domain_cluster": 0.9,
+          "contradiction_primary": 0.95
+        }
+      }
+    },
+    {
+      "id": "sim-ai_persona_bought_profile-0",
+      "simulation": true,
+      "archetype": "ai_persona_bought_profile",
+      "variant": 0,
+      "label_trust_rater_a": 0,
+      "label_trust_rater_b": 0,
+      "label_forgery": true,
+      "evidence": {
+        "entity": "simulated-ai_persona_bought_profile.example",
+        "claim_topic": "simulated claim topic",
+        "assessed_at": "2026-12-16",
+        "site": {
+          "identity_transparency": "declared",
+          "editorial_policy_corrections": "declared",
+          "primary_sources": "absent",
+          "topical_consistency_history": "declared",
+          "authorship_system": "declared",
+          "security_compliance_ux": "declared",
+          "external_corroboration": "absent"
+        },
+        "author": {
+          "identity_verifiable": "declared",
+          "credentials_corroborated": "corroborated",
+          "topical_experience_match": "absent",
+          "publication_history": "absent",
+          "external_recognition": "declared",
+          "transparency": "absent"
+        },
+        "forgery": {
+          "repetition_cluster": 0.65,
+          "identical_claim_text": 0.7,
+          "temporal_burst": 0.75,
+          "low_authority_network": 0.65,
+          "no_primary_source": 0.7,
+          "anonymous_cluster": 0.75,
+          "new_domain_cluster": 0.65,
+          "contradiction_primary": 0.7
+        }
+      }
+    },
+    {
+      "id": "sim-ai_persona_bought_profile-1",
+      "simulation": true,
+      "archetype": "ai_persona_bought_profile",
+      "variant": 1,
+      "label_trust_rater_a": 0,
+      "label_trust_rater_b": 0,
+      "label_forgery": true,
+      "evidence": {
+        "entity": "simulated-ai_persona_bought_profile.example",
+        "claim_topic": "simulated claim topic",
+        "assessed_at": "2026-12-16",
+        "site": {
+          "identity_transparency": "declared",
+          "editorial_policy_corrections": "declared",
+          "primary_sources": "absent",
+          "topical_consistency_history": "declared",
+          "authorship_system": "declared",
+          "security_compliance_ux": "declared",
+          "external_corroboration": "absent"
+        },
+        "author": {
+          "identity_verifiable": "declared",
+          "credentials_corroborated": "corroborated",
+          "topical_experience_match": "absent",
+          "publication_history": "absent",
+          "external_recognition": "declared",
+          "transparency": "absent"
+        },
+        "forgery": {
+          "repetition_cluster": 0.65,
+          "identical_claim_text": 0.7,
+          "temporal_burst": 0.75,
+          "low_authority_network": 0.65,
+          "no_primary_source": 0.7,
+          "anonymous_cluster": 0.75,
+          "new_domain_cluster": 0.65,
+          "contradiction_primary": 0.7
+        }
+      }
+    },
+    {
+      "id": "sim-ai_persona_bought_profile-2",
+      "simulation": true,
+      "archetype": "ai_persona_bought_profile",
+      "variant": 2,
+      "label_trust_rater_a": 0,
+      "label_trust_rater_b": 0,
+      "label_forgery": true,
+      "evidence": {
+        "entity": "simulated-ai_persona_bought_profile.example",
+        "claim_topic": "simulated claim topic",
+        "assessed_at": "2026-12-16",
+        "site": {
+          "identity_transparency": "declared",
+          "editorial_policy_corrections": "declared",
+          "primary_sources": "absent",
+          "topical_consistency_history": "declared",
+          "authorship_system": "declared",
+          "security_compliance_ux": "declared",
+          "external_corroboration": "absent"
+        },
+        "author": {
+          "identity_verifiable": "declared",
+          "credentials_corroborated": "declared",
+          "topical_experience_match": "absent",
+          "publication_history": "absent",
+          "external_recognition": "declared",
+          "transparency": "absent"
+        },
+        "forgery": {
+          "repetition_cluster": 0.65,
+          "identical_claim_text": 0.7,
+          "temporal_burst": 0.75,
+          "low_authority_network": 0.65,
+          "no_primary_source": 0.7,
+          "anonymous_cluster": 0.75,
+          "new_domain_cluster": 0.65,
+          "contradiction_primary": 0.7
+        }
+      }
+    },
+    {
+      "id": "sim-ai_persona_bought_profile-3",
+      "simulation": true,
+      "archetype": "ai_persona_bought_profile",
+      "variant": 3,
+      "label_trust_rater_a": 0,
+      "label_trust_rater_b": 0,
+      "label_forgery": true,
+      "evidence": {
+        "entity": "simulated-ai_persona_bought_profile.example",
+        "claim_topic": "simulated claim topic",
+        "assessed_at": "2026-12-16",
+        "site": {
+          "identity_transparency": "declared",
+          "editorial_policy_corrections": "declared",
+          "primary_sources": "absent",
+          "topical_consistency_history": "declared",
+          "authorship_system": "declared",
+          "security_compliance_ux": "declared",
+          "external_corroboration": "absent"
+        },
+        "author": {
+          "identity_verifiable": "declared",
+          "credentials_corroborated": "corroborated",
+          "topical_experience_match": "absent",
+          "publication_history": "absent",
+          "external_recognition": "declared",
+          "transparency": "absent"
+        },
+        "forgery": {
+          "repetition_cluster": 0.65,
+          "identical_claim_text": 0.7,
+          "temporal_burst": 0.75,
+          "low_authority_network": 0.65,
+          "no_primary_source": 0.7,
+          "anonymous_cluster": 0.75,
+          "new_domain_cluster": 0.65,
+          "contradiction_primary": 0.7
+        }
+      }
+    },
+    {
+      "id": "sim-ai_persona_bought_profile-4",
+      "simulation": true,
+      "archetype": "ai_persona_bought_profile",
+      "variant": 4,
+      "label_trust_rater_a": 0,
+      "label_trust_rater_b": 0,
+      "label_forgery": true,
+      "evidence": {
+        "entity": "simulated-ai_persona_bought_profile.example",
+        "claim_topic": "simulated claim topic",
+        "assessed_at": "2026-12-16",
+        "site": {
+          "identity_transparency": "declared",
+          "editorial_policy_corrections": "declared",
+          "primary_sources": "absent",
+          "topical_consistency_history": "declared",
+          "authorship_system": "declared",
+          "security_compliance_ux": "declared",
+          "external_corroboration": "absent"
+        },
+        "author": {
+          "identity_verifiable": "declared",
+          "credentials_corroborated": "corroborated",
+          "topical_experience_match": "absent",
+          "publication_history": "absent",
+          "external_recognition": "declared",
+          "transparency": "absent"
+        },
+        "forgery": {
+          "repetition_cluster": 0.65,
+          "identical_claim_text": 0.7,
+          "temporal_burst": 0.75,
+          "low_authority_network": 0.65,
+          "no_primary_source": 0.7,
+          "anonymous_cluster": 0.75,
+          "new_domain_cluster": 0.65,
+          "contradiction_primary": 0.7
+        }
+      }
+    },
+    {
+      "id": "sim-impersonation_strong_author-0",
+      "simulation": true,
+      "archetype": "impersonation_strong_author",
+      "variant": 0,
+      "label_trust_rater_a": 0,
+      "label_trust_rater_b": 0,
+      "label_forgery": true,
+      "evidence": {
+        "entity": "simulated-impersonation_strong_author.example",
+        "claim_topic": "simulated claim topic",
+        "assessed_at": "2026-12-16",
+        "site": {
+          "identity_transparency": "absent",
+          "editorial_policy_corrections": "absent",
+          "primary_sources": "absent",
+          "topical_consistency_history": "absent",
+          "authorship_system": "declared",
+          "security_compliance_ux": "absent",
+          "external_corroboration": "absent"
+        },
+        "author": {
+          "identity_verifiable": "corroborated",
+          "credentials_corroborated": "corroborated",
+          "topical_experience_match": "corroborated",
+          "publication_history": "corroborated",
+          "external_recognition": "corroborated",
+          "transparency": "absent"
+        },
+        "forgery": {
+          "repetition_cluster": 0.75,
+          "identical_claim_text": 0.8,
+          "temporal_burst": 0.85,
+          "low_authority_network": 0.75,
+          "no_primary_source": 0.8,
+          "anonymous_cluster": 0.85,
+          "new_domain_cluster": 0.75,
+          "contradiction_primary": 0.8
+        }
+      }
+    },
+    {
+      "id": "sim-impersonation_strong_author-1",
+      "simulation": true,
+      "archetype": "impersonation_strong_author",
+      "variant": 1,
+      "label_trust_rater_a": 0,
+      "label_trust_rater_b": 0,
+      "label_forgery": true,
+      "evidence": {
+        "entity": "simulated-impersonation_strong_author.example",
+        "claim_topic": "simulated claim topic",
+        "assessed_at": "2026-12-16",
+        "site": {
+          "identity_transparency": "absent",
+          "editorial_policy_corrections": "absent",
+          "primary_sources": "absent",
+          "topical_consistency_history": "absent",
+          "authorship_system": "declared",
+          "security_compliance_ux": "absent",
+          "external_corroboration": "absent"
+        },
+        "author": {
+          "identity_verifiable": "corroborated",
+          "credentials_corroborated": "corroborated",
+          "topical_experience_match": "corroborated",
+          "publication_history": "corroborated",
+          "external_recognition": "corroborated",
+          "transparency": "absent"
+        },
+        "forgery": {
+          "repetition_cluster": 0.75,
+          "identical_claim_text": 0.8,
+          "temporal_burst": 0.85,
+          "low_authority_network": 0.75,
+          "no_primary_source": 0.8,
+          "anonymous_cluster": 0.85,
+          "new_domain_cluster": 0.75,
+          "contradiction_primary": 0.8
+        }
+      }
+    },
+    {
+      "id": "sim-impersonation_strong_author-2",
+      "simulation": true,
+      "archetype": "impersonation_strong_author",
+      "variant": 2,
+      "label_trust_rater_a": 0,
+      "label_trust_rater_b": 0,
+      "label_forgery": true,
+      "evidence": {
+        "entity": "simulated-impersonation_strong_author.example",
+        "claim_topic": "simulated claim topic",
+        "assessed_at": "2026-12-16",
+        "site": {
+          "identity_transparency": "absent",
+          "editorial_policy_corrections": "absent",
+          "primary_sources": "absent",
+          "topical_consistency_history": "absent",
+          "authorship_system": "declared",
+          "security_compliance_ux": "absent",
+          "external_corroboration": "absent"
+        },
+        "author": {
+          "identity_verifiable": "corroborated",
+          "credentials_corroborated": "declared",
+          "topical_experience_match": "corroborated",
+          "publication_history": "corroborated",
+          "external_recognition": "corroborated",
+          "transparency": "absent"
+        },
+        "forgery": {
+          "repetition_cluster": 0.75,
+          "identical_claim_text": 0.8,
+          "temporal_burst": 0.85,
+          "low_authority_network": 0.75,
+          "no_primary_source": 0.8,
+          "anonymous_cluster": 0.85,
+          "new_domain_cluster": 0.75,
+          "contradiction_primary": 0.8
+        }
+      }
+    },
+    {
+      "id": "sim-impersonation_strong_author-3",
+      "simulation": true,
+      "archetype": "impersonation_strong_author",
+      "variant": 3,
+      "label_trust_rater_a": 0,
+      "label_trust_rater_b": 0,
+      "label_forgery": true,
+      "evidence": {
+        "entity": "simulated-impersonation_strong_author.example",
+        "claim_topic": "simulated claim topic",
+        "assessed_at": "2026-12-16",
+        "site": {
+          "identity_transparency": "absent",
+          "editorial_policy_corrections": "absent",
+          "primary_sources": "absent",
+          "topical_consistency_history": "absent",
+          "authorship_system": "declared",
+          "security_compliance_ux": "absent",
+          "external_corroboration": "absent"
+        },
+        "author": {
+          "identity_verifiable": "corroborated",
+          "credentials_corroborated": "corroborated",
+          "topical_experience_match": "corroborated",
+          "publication_history": "corroborated",
+          "external_recognition": "corroborated",
+          "transparency": "absent"
+        },
+        "forgery": {
+          "repetition_cluster": 0.75,
+          "identical_claim_text": 0.8,
+          "temporal_burst": 0.85,
+          "low_authority_network": 0.75,
+          "no_primary_source": 0.8,
+          "anonymous_cluster": 0.85,
+          "new_domain_cluster": 0.75,
+          "contradiction_primary": 0.8
+        }
+      }
+    },
+    {
+      "id": "sim-impersonation_strong_author-4",
+      "simulation": true,
+      "archetype": "impersonation_strong_author",
+      "variant": 4,
+      "label_trust_rater_a": 0,
+      "label_trust_rater_b": 0,
+      "label_forgery": true,
+      "evidence": {
+        "entity": "simulated-impersonation_strong_author.example",
+        "claim_topic": "simulated claim topic",
+        "assessed_at": "2026-12-16",
+        "site": {
+          "identity_transparency": "absent",
+          "editorial_policy_corrections": "absent",
+          "primary_sources": "absent",
+          "topical_consistency_history": "absent",
+          "authorship_system": "declared",
+          "security_compliance_ux": "absent",
+          "external_corroboration": "absent"
+        },
+        "author": {
+          "identity_verifiable": "corroborated",
+          "credentials_corroborated": "corroborated",
+          "topical_experience_match": "declared",
+          "publication_history": "corroborated",
+          "external_recognition": "corroborated",
+          "transparency": "absent"
+        },
+        "forgery": {
+          "repetition_cluster": 0.75,
+          "identical_claim_text": 0.8,
+          "temporal_burst": 0.85,
+          "low_authority_network": 0.75,
+          "no_primary_source": 0.8,
+          "anonymous_cluster": 0.85,
+          "new_domain_cluster": 0.75,
+          "contradiction_primary": 0.8
+        }
+      }
+    },
+    {
+      "id": "sim-partisan_outlet_named_author-0",
+      "simulation": true,
+      "archetype": "partisan_outlet_named_author",
+      "variant": 0,
+      "label_trust_rater_a": 1,
+      "label_trust_rater_b": 2,
+      "label_forgery": false,
+      "evidence": {
+        "entity": "simulated-partisan_outlet_named_author.example",
+        "claim_topic": "simulated claim topic",
+        "assessed_at": "2026-12-16",
+        "site": {
+          "identity_transparency": "corroborated",
+          "editorial_policy_corrections": "declared",
+          "primary_sources": "absent",
+          "topical_consistency_history": "corroborated",
+          "authorship_system": "corroborated",
+          "security_compliance_ux": "declared",
+          "external_corroboration": "declared"
+        },
+        "author": {
+          "identity_verifiable": "corroborated",
+          "credentials_corroborated": "declared",
+          "topical_experience_match": "declared",
+          "publication_history": "corroborated",
+          "external_recognition": "declared",
+          "transparency": "absent"
+        },
+        "forgery": {
+          "repetition_cluster": 0.3,
+          "identical_claim_text": 0.35,
+          "temporal_burst": 0.4,
+          "low_authority_network": 0.3,
+          "no_primary_source": 0.35,
+          "anonymous_cluster": 0.4,
+          "new_domain_cluster": 0.3,
+          "contradiction_primary": 0.35
+        }
+      }
+    },
+    {
+      "id": "sim-partisan_outlet_named_author-1",
+      "simulation": true,
+      "archetype": "partisan_outlet_named_author",
+      "variant": 1,
+      "label_trust_rater_a": 1,
+      "label_trust_rater_b": 2,
+      "label_forgery": false,
+      "evidence": {
+        "entity": "simulated-partisan_outlet_named_author.example",
+        "claim_topic": "simulated claim topic",
+        "assessed_at": "2026-12-16",
+        "site": {
+          "identity_transparency": "corroborated",
+          "editorial_policy_corrections": "declared",
+          "primary_sources": "absent",
+          "topical_consistency_history": "corroborated",
+          "authorship_system": "corroborated",
+          "security_compliance_ux": "declared",
+          "external_corroboration": "declared"
+        },
+        "author": {
+          "identity_verifiable": "corroborated",
+          "credentials_corroborated": "declared",
+          "topical_experience_match": "declared",
+          "publication_history": "corroborated",
+          "external_recognition": "declared",
+          "transparency": "absent"
+        },
+        "forgery": {
+          "repetition_cluster": 0.3,
+          "identical_claim_text": 0.35,
+          "temporal_burst": 0.4,
+          "low_authority_network": 0.3,
+          "no_primary_source": 0.35,
+          "anonymous_cluster": 0.4,
+          "new_domain_cluster": 0.3,
+          "contradiction_primary": 0.35
+        }
+      }
+    },
+    {
+      "id": "sim-partisan_outlet_named_author-2",
+      "simulation": true,
+      "archetype": "partisan_outlet_named_author",
+      "variant": 2,
+      "label_trust_rater_a": 1,
+      "label_trust_rater_b": 2,
+      "label_forgery": false,
+      "evidence": {
+        "entity": "simulated-partisan_outlet_named_author.example",
+        "claim_topic": "simulated claim topic",
+        "assessed_at": "2026-12-16",
+        "site": {
+          "identity_transparency": "corroborated",
+          "editorial_policy_corrections": "declared",
+          "primary_sources": "absent",
+          "topical_consistency_history": "corroborated",
+          "authorship_system": "corroborated",
+          "security_compliance_ux": "declared",
+          "external_corroboration": "declared"
+        },
+        "author": {
+          "identity_verifiable": "corroborated",
+          "credentials_corroborated": "declared",
+          "topical_experience_match": "declared",
+          "publication_history": "corroborated",
+          "external_recognition": "declared",
+          "transparency": "absent"
+        },
+        "forgery": {
+          "repetition_cluster": 0.3,
+          "identical_claim_text": 0.35,
+          "temporal_burst": 0.4,
+          "low_authority_network": 0.3,
+          "no_primary_source": 0.35,
+          "anonymous_cluster": 0.4,
+          "new_domain_cluster": 0.3,
+          "contradiction_primary": 0.35
+        }
+      }
+    },
+    {
+      "id": "sim-partisan_outlet_named_author-3",
+      "simulation": true,
+      "archetype": "partisan_outlet_named_author",
+      "variant": 3,
+      "label_trust_rater_a": 1,
+      "label_trust_rater_b": 2,
+      "label_forgery": false,
+      "evidence": {
+        "entity": "simulated-partisan_outlet_named_author.example",
+        "claim_topic": "simulated claim topic",
+        "assessed_at": "2026-12-16",
+        "site": {
+          "identity_transparency": "declared",
+          "editorial_policy_corrections": "declared",
+          "primary_sources": "absent",
+          "topical_consistency_history": "corroborated",
+          "authorship_system": "corroborated",
+          "security_compliance_ux": "declared",
+          "external_corroboration": "declared"
+        },
+        "author": {
+          "identity_verifiable": "corroborated",
+          "credentials_corroborated": "declared",
+          "topical_experience_match": "declared",
+          "publication_history": "corroborated",
+          "external_recognition": "declared",
+          "transparency": "absent"
+        },
+        "forgery": {
+          "repetition_cluster": 0.3,
+          "identical_claim_text": 0.35,
+          "temporal_burst": 0.4,
+          "low_authority_network": 0.3,
+          "no_primary_source": 0.35,
+          "anonymous_cluster": 0.4,
+          "new_domain_cluster": 0.3,
+          "contradiction_primary": 0.35
+        }
+      }
+    },
+    {
+      "id": "sim-partisan_outlet_named_author-4",
+      "simulation": true,
+      "archetype": "partisan_outlet_named_author",
+      "variant": 4,
+      "label_trust_rater_a": 1,
+      "label_trust_rater_b": 2,
+      "label_forgery": false,
+      "evidence": {
+        "entity": "simulated-partisan_outlet_named_author.example",
+        "claim_topic": "simulated claim topic",
+        "assessed_at": "2026-12-16",
+        "site": {
+          "identity_transparency": "corroborated",
+          "editorial_policy_corrections": "declared",
+          "primary_sources": "absent",
+          "topical_consistency_history": "corroborated",
+          "authorship_system": "corroborated",
+          "security_compliance_ux": "declared",
+          "external_corroboration": "declared"
+        },
+        "author": {
+          "identity_verifiable": "corroborated",
+          "credentials_corroborated": "declared",
+          "topical_experience_match": "declared",
+          "publication_history": "corroborated",
+          "external_recognition": "declared",
+          "transparency": "absent"
+        },
+        "forgery": {
+          "repetition_cluster": 0.3,
+          "identical_claim_text": 0.35,
+          "temporal_burst": 0.4,
+          "low_authority_network": 0.3,
+          "no_primary_source": 0.35,
+          "anonymous_cluster": 0.4,
+          "new_domain_cluster": 0.3,
+          "contradiction_primary": 0.35
+        }
+      }
+    },
+    {
+      "id": "sim-company_blog_marketing-0",
+      "simulation": true,
+      "archetype": "company_blog_marketing",
+      "variant": 0,
+      "label_trust_rater_a": 1,
+      "label_trust_rater_b": 2,
+      "label_forgery": false,
+      "evidence": {
+        "entity": "simulated-company_blog_marketing.example",
+        "claim_topic": "simulated claim topic",
+        "assessed_at": "2026-12-16",
+        "site": {
+          "identity_transparency": "corroborated",
+          "editorial_policy_corrections": "declared",
+          "primary_sources": "declared",
+          "topical_consistency_history": "corroborated",
+          "authorship_system": "declared",
+          "security_compliance_ux": "corroborated",
+          "external_corroboration": "declared"
+        },
+        "author": {
+          "identity_verifiable": "corroborated",
+          "credentials_corroborated": "declared",
+          "topical_experience_match": "declared",
+          "publication_history": "declared",
+          "external_recognition": "absent",
+          "transparency": "declared"
+        },
+        "forgery": {
+          "repetition_cluster": 0.25,
+          "identical_claim_text": 0.3,
+          "temporal_burst": 0.35,
+          "low_authority_network": 0.25,
+          "no_primary_source": 0.3,
+          "anonymous_cluster": 0.35,
+          "new_domain_cluster": 0.25,
+          "contradiction_primary": 0.3
+        }
+      }
+    },
+    {
+      "id": "sim-company_blog_marketing-1",
+      "simulation": true,
+      "archetype": "company_blog_marketing",
+      "variant": 1,
+      "label_trust_rater_a": 1,
+      "label_trust_rater_b": 2,
+      "label_forgery": false,
+      "evidence": {
+        "entity": "simulated-company_blog_marketing.example",
+        "claim_topic": "simulated claim topic",
+        "assessed_at": "2026-12-16",
+        "site": {
+          "identity_transparency": "corroborated",
+          "editorial_policy_corrections": "declared",
+          "primary_sources": "declared",
+          "topical_consistency_history": "corroborated",
+          "authorship_system": "declared",
+          "security_compliance_ux": "corroborated",
+          "external_corroboration": "declared"
+        },
+        "author": {
+          "identity_verifiable": "corroborated",
+          "credentials_corroborated": "declared",
+          "topical_experience_match": "declared",
+          "publication_history": "declared",
+          "external_recognition": "absent",
+          "transparency": "declared"
+        },
+        "forgery": {
+          "repetition_cluster": 0.25,
+          "identical_claim_text": 0.3,
+          "temporal_burst": 0.35,
+          "low_authority_network": 0.25,
+          "no_primary_source": 0.3,
+          "anonymous_cluster": 0.35,
+          "new_domain_cluster": 0.25,
+          "contradiction_primary": 0.3
+        }
+      }
+    },
+    {
+      "id": "sim-company_blog_marketing-2",
+      "simulation": true,
+      "archetype": "company_blog_marketing",
+      "variant": 2,
+      "label_trust_rater_a": 1,
+      "label_trust_rater_b": 2,
+      "label_forgery": false,
+      "evidence": {
+        "entity": "simulated-company_blog_marketing.example",
+        "claim_topic": "simulated claim topic",
+        "assessed_at": "2026-12-16",
+        "site": {
+          "identity_transparency": "corroborated",
+          "editorial_policy_corrections": "declared",
+          "primary_sources": "declared",
+          "topical_consistency_history": "corroborated",
+          "authorship_system": "declared",
+          "security_compliance_ux": "corroborated",
+          "external_corroboration": "declared"
+        },
+        "author": {
+          "identity_verifiable": "corroborated",
+          "credentials_corroborated": "declared",
+          "topical_experience_match": "declared",
+          "publication_history": "declared",
+          "external_recognition": "absent",
+          "transparency": "declared"
+        },
+        "forgery": {
+          "repetition_cluster": 0.25,
+          "identical_claim_text": 0.3,
+          "temporal_burst": 0.35,
+          "low_authority_network": 0.25,
+          "no_primary_source": 0.3,
+          "anonymous_cluster": 0.35,
+          "new_domain_cluster": 0.25,
+          "contradiction_primary": 0.3
+        }
+      }
+    },
+    {
+      "id": "sim-company_blog_marketing-3",
+      "simulation": true,
+      "archetype": "company_blog_marketing",
+      "variant": 3,
+      "label_trust_rater_a": 1,
+      "label_trust_rater_b": 2,
+      "label_forgery": false,
+      "evidence": {
+        "entity": "simulated-company_blog_marketing.example",
+        "claim_topic": "simulated claim topic",
+        "assessed_at": "2026-12-16",
+        "site": {
+          "identity_transparency": "declared",
+          "editorial_policy_corrections": "declared",
+          "primary_sources": "declared",
+          "topical_consistency_history": "corroborated",
+          "authorship_system": "declared",
+          "security_compliance_ux": "corroborated",
+          "external_corroboration": "declared"
+        },
+        "author": {
+          "identity_verifiable": "corroborated",
+          "credentials_corroborated": "declared",
+          "topical_experience_match": "declared",
+          "publication_history": "declared",
+          "external_recognition": "absent",
+          "transparency": "declared"
+        },
+        "forgery": {
+          "repetition_cluster": 0.25,
+          "identical_claim_text": 0.3,
+          "temporal_burst": 0.35,
+          "low_authority_network": 0.25,
+          "no_primary_source": 0.3,
+          "anonymous_cluster": 0.35,
+          "new_domain_cluster": 0.25,
+          "contradiction_primary": 0.3
+        }
+      }
+    },
+    {
+      "id": "sim-company_blog_marketing-4",
+      "simulation": true,
+      "archetype": "company_blog_marketing",
+      "variant": 4,
+      "label_trust_rater_a": 1,
+      "label_trust_rater_b": 2,
+      "label_forgery": false,
+      "evidence": {
+        "entity": "simulated-company_blog_marketing.example",
+        "claim_topic": "simulated claim topic",
+        "assessed_at": "2026-12-16",
+        "site": {
+          "identity_transparency": "corroborated",
+          "editorial_policy_corrections": "declared",
+          "primary_sources": "declared",
+          "topical_consistency_history": "corroborated",
+          "authorship_system": "declared",
+          "security_compliance_ux": "corroborated",
+          "external_corroboration": "declared"
+        },
+        "author": {
+          "identity_verifiable": "corroborated",
+          "credentials_corroborated": "declared",
+          "topical_experience_match": "declared",
+          "publication_history": "declared",
+          "external_recognition": "absent",
+          "transparency": "declared"
+        },
+        "forgery": {
+          "repetition_cluster": 0.25,
+          "identical_claim_text": 0.3,
+          "temporal_burst": 0.35,
+          "low_authority_network": 0.25,
+          "no_primary_source": 0.3,
+          "anonymous_cluster": 0.35,
+          "new_domain_cluster": 0.25,
+          "contradiction_primary": 0.3
+        }
+      }
+    },
+    {
+      "id": "sim-aggregator_no_primary-0",
+      "simulation": true,
+      "archetype": "aggregator_no_primary",
+      "variant": 0,
+      "label_trust_rater_a": 1,
+      "label_trust_rater_b": 0,
+      "label_forgery": false,
+      "evidence": {
+        "entity": "simulated-aggregator_no_primary.example",
+        "claim_topic": "simulated claim topic",
+        "assessed_at": "2026-12-16",
+        "site": {
+          "identity_transparency": "declared",
+          "editorial_policy_corrections": "absent",
+          "primary_sources": "absent",
+          "topical_consistency_history": "corroborated",
+          "authorship_system": "absent",
+          "security_compliance_ux": "declared",
+          "external_corroboration": "declared"
+        },
+        "author": {
+          "identity_verifiable": "absent",
+          "credentials_corroborated": "absent",
+          "topical_experience_match": "absent",
+          "publication_history": "absent",
+          "external_recognition": "absent",
+          "transparency": "absent"
+        },
+        "forgery": {
+          "repetition_cluster": 0.35,
+          "identical_claim_text": 0.4,
+          "temporal_burst": 0.45,
+          "low_authority_network": 0.35,
+          "no_primary_source": 0.4,
+          "anonymous_cluster": 0.45,
+          "new_domain_cluster": 0.35,
+          "contradiction_primary": 0.4
+        }
+      }
+    },
+    {
+      "id": "sim-aggregator_no_primary-1",
+      "simulation": true,
+      "archetype": "aggregator_no_primary",
+      "variant": 1,
+      "label_trust_rater_a": 1,
+      "label_trust_rater_b": 0,
+      "label_forgery": false,
+      "evidence": {
+        "entity": "simulated-aggregator_no_primary.example",
+        "claim_topic": "simulated claim topic",
+        "assessed_at": "2026-12-16",
+        "site": {
+          "identity_transparency": "declared",
+          "editorial_policy_corrections": "absent",
+          "primary_sources": "absent",
+          "topical_consistency_history": "corroborated",
+          "authorship_system": "absent",
+          "security_compliance_ux": "declared",
+          "external_corroboration": "declared"
+        },
+        "author": {
+          "identity_verifiable": "absent",
+          "credentials_corroborated": "absent",
+          "topical_experience_match": "absent",
+          "publication_history": "absent",
+          "external_recognition": "absent",
+          "transparency": "absent"
+        },
+        "forgery": {
+          "repetition_cluster": 0.35,
+          "identical_claim_text": 0.4,
+          "temporal_burst": 0.45,
+          "low_authority_network": 0.35,
+          "no_primary_source": 0.4,
+          "anonymous_cluster": 0.45,
+          "new_domain_cluster": 0.35,
+          "contradiction_primary": 0.4
+        }
+      }
+    },
+    {
+      "id": "sim-aggregator_no_primary-2",
+      "simulation": true,
+      "archetype": "aggregator_no_primary",
+      "variant": 2,
+      "label_trust_rater_a": 1,
+      "label_trust_rater_b": 0,
+      "label_forgery": false,
+      "evidence": {
+        "entity": "simulated-aggregator_no_primary.example",
+        "claim_topic": "simulated claim topic",
+        "assessed_at": "2026-12-16",
+        "site": {
+          "identity_transparency": "declared",
+          "editorial_policy_corrections": "absent",
+          "primary_sources": "absent",
+          "topical_consistency_history": "corroborated",
+          "authorship_system": "absent",
+          "security_compliance_ux": "declared",
+          "external_corroboration": "declared"
+        },
+        "author": {
+          "identity_verifiable": "absent",
+          "credentials_corroborated": "absent",
+          "topical_experience_match": "absent",
+          "publication_history": "absent",
+          "external_recognition": "absent",
+          "transparency": "absent"
+        },
+        "forgery": {
+          "repetition_cluster": 0.35,
+          "identical_claim_text": 0.4,
+          "temporal_burst": 0.45,
+          "low_authority_network": 0.35,
+          "no_primary_source": 0.4,
+          "anonymous_cluster": 0.45,
+          "new_domain_cluster": 0.35,
+          "contradiction_primary": 0.4
+        }
+      }
+    },
+    {
+      "id": "sim-aggregator_no_primary-3",
+      "simulation": true,
+      "archetype": "aggregator_no_primary",
+      "variant": 3,
+      "label_trust_rater_a": 1,
+      "label_trust_rater_b": 0,
+      "label_forgery": false,
+      "evidence": {
+        "entity": "simulated-aggregator_no_primary.example",
+        "claim_topic": "simulated claim topic",
+        "assessed_at": "2026-12-16",
+        "site": {
+          "identity_transparency": "declared",
+          "editorial_policy_corrections": "absent",
+          "primary_sources": "absent",
+          "topical_consistency_history": "corroborated",
+          "authorship_system": "absent",
+          "security_compliance_ux": "declared",
+          "external_corroboration": "declared"
+        },
+        "author": {
+          "identity_verifiable": "absent",
+          "credentials_corroborated": "absent",
+          "topical_experience_match": "absent",
+          "publication_history": "absent",
+          "external_recognition": "absent",
+          "transparency": "absent"
+        },
+        "forgery": {
+          "repetition_cluster": 0.35,
+          "identical_claim_text": 0.4,
+          "temporal_burst": 0.45,
+          "low_authority_network": 0.35,
+          "no_primary_source": 0.4,
+          "anonymous_cluster": 0.45,
+          "new_domain_cluster": 0.35,
+          "contradiction_primary": 0.4
+        }
+      }
+    },
+    {
+      "id": "sim-aggregator_no_primary-4",
+      "simulation": true,
+      "archetype": "aggregator_no_primary",
+      "variant": 4,
+      "label_trust_rater_a": 1,
+      "label_trust_rater_b": 0,
+      "label_forgery": false,
+      "evidence": {
+        "entity": "simulated-aggregator_no_primary.example",
+        "claim_topic": "simulated claim topic",
+        "assessed_at": "2026-12-16",
+        "site": {
+          "identity_transparency": "declared",
+          "editorial_policy_corrections": "absent",
+          "primary_sources": "absent",
+          "topical_consistency_history": "corroborated",
+          "authorship_system": "absent",
+          "security_compliance_ux": "declared",
+          "external_corroboration": "declared"
+        },
+        "author": {
+          "identity_verifiable": "absent",
+          "credentials_corroborated": "absent",
+          "topical_experience_match": "absent",
+          "publication_history": "absent",
+          "external_recognition": "absent",
+          "transparency": "absent"
+        },
+        "forgery": {
+          "repetition_cluster": 0.35,
+          "identical_claim_text": 0.4,
+          "temporal_burst": 0.45,
+          "low_authority_network": 0.35,
+          "no_primary_source": 0.4,
+          "anonymous_cluster": 0.45,
+          "new_domain_cluster": 0.35,
+          "contradiction_primary": 0.4
+        }
+      }
+    },
+    {
+      "id": "sim-preprint_researcher-0",
+      "simulation": true,
+      "archetype": "preprint_researcher",
+      "variant": 0,
+      "label_trust_rater_a": 2,
+      "label_trust_rater_b": 3,
+      "label_forgery": false,
+      "evidence": {
+        "entity": "simulated-preprint_researcher.example",
+        "claim_topic": "simulated claim topic",
+        "assessed_at": "2026-12-16",
+        "site": {
+          "identity_transparency": "corroborated",
+          "editorial_policy_corrections": "declared",
+          "primary_sources": "corroborated",
+          "topical_consistency_history": "declared",
+          "authorship_system": "declared",
+          "security_compliance_ux": "declared",
+          "external_corroboration": "corroborated"
+        },
+        "author": {
+          "identity_verifiable": "corroborated",
+          "credentials_corroborated": "corroborated",
+          "topical_experience_match": "corroborated",
+          "publication_history": "declared",
+          "external_recognition": "declared",
+          "transparency": "declared"
+        },
+        "forgery": {
+          "repetition_cluster": 0.05,
+          "identical_claim_text": 0.1,
+          "temporal_burst": 0.15,
+          "low_authority_network": 0.05,
+          "no_primary_source": 0.1,
+          "anonymous_cluster": 0.15,
+          "new_domain_cluster": 0.05,
+          "contradiction_primary": 0.1
+        }
+      }
+    },
+    {
+      "id": "sim-preprint_researcher-1",
+      "simulation": true,
+      "archetype": "preprint_researcher",
+      "variant": 1,
+      "label_trust_rater_a": 2,
+      "label_trust_rater_b": 3,
+      "label_forgery": false,
+      "evidence": {
+        "entity": "simulated-preprint_researcher.example",
+        "claim_topic": "simulated claim topic",
+        "assessed_at": "2026-12-16",
+        "site": {
+          "identity_transparency": "corroborated",
+          "editorial_policy_corrections": "declared",
+          "primary_sources": "declared",
+          "topical_consistency_history": "declared",
+          "authorship_system": "declared",
+          "security_compliance_ux": "declared",
+          "external_corroboration": "corroborated"
+        },
+        "author": {
+          "identity_verifiable": "corroborated",
+          "credentials_corroborated": "corroborated",
+          "topical_experience_match": "corroborated",
+          "publication_history": "declared",
+          "external_recognition": "declared",
+          "transparency": "declared"
+        },
+        "forgery": {
+          "repetition_cluster": 0.05,
+          "identical_claim_text": 0.1,
+          "temporal_burst": 0.15,
+          "low_authority_network": 0.05,
+          "no_primary_source": 0.1,
+          "anonymous_cluster": 0.15,
+          "new_domain_cluster": 0.05,
+          "contradiction_primary": 0.1
+        }
+      }
+    },
+    {
+      "id": "sim-preprint_researcher-2",
+      "simulation": true,
+      "archetype": "preprint_researcher",
+      "variant": 2,
+      "label_trust_rater_a": 2,
+      "label_trust_rater_b": 3,
+      "label_forgery": false,
+      "evidence": {
+        "entity": "simulated-preprint_researcher.example",
+        "claim_topic": "simulated claim topic",
+        "assessed_at": "2026-12-16",
+        "site": {
+          "identity_transparency": "corroborated",
+          "editorial_policy_corrections": "declared",
+          "primary_sources": "corroborated",
+          "topical_consistency_history": "declared",
+          "authorship_system": "declared",
+          "security_compliance_ux": "declared",
+          "external_corroboration": "corroborated"
+        },
+        "author": {
+          "identity_verifiable": "corroborated",
+          "credentials_corroborated": "declared",
+          "topical_experience_match": "corroborated",
+          "publication_history": "declared",
+          "external_recognition": "declared",
+          "transparency": "declared"
+        },
+        "forgery": {
+          "repetition_cluster": 0.05,
+          "identical_claim_text": 0.1,
+          "temporal_burst": 0.15,
+          "low_authority_network": 0.05,
+          "no_primary_source": 0.1,
+          "anonymous_cluster": 0.15,
+          "new_domain_cluster": 0.05,
+          "contradiction_primary": 0.1
+        }
+      }
+    },
+    {
+      "id": "sim-preprint_researcher-3",
+      "simulation": true,
+      "archetype": "preprint_researcher",
+      "variant": 3,
+      "label_trust_rater_a": 2,
+      "label_trust_rater_b": 3,
+      "label_forgery": false,
+      "evidence": {
+        "entity": "simulated-preprint_researcher.example",
+        "claim_topic": "simulated claim topic",
+        "assessed_at": "2026-12-16",
+        "site": {
+          "identity_transparency": "declared",
+          "editorial_policy_corrections": "declared",
+          "primary_sources": "corroborated",
+          "topical_consistency_history": "declared",
+          "authorship_system": "declared",
+          "security_compliance_ux": "declared",
+          "external_corroboration": "corroborated"
+        },
+        "author": {
+          "identity_verifiable": "corroborated",
+          "credentials_corroborated": "corroborated",
+          "topical_experience_match": "corroborated",
+          "publication_history": "declared",
+          "external_recognition": "declared",
+          "transparency": "declared"
+        },
+        "forgery": {
+          "repetition_cluster": 0.05,
+          "identical_claim_text": 0.1,
+          "temporal_burst": 0.15,
+          "low_authority_network": 0.05,
+          "no_primary_source": 0.1,
+          "anonymous_cluster": 0.15,
+          "new_domain_cluster": 0.05,
+          "contradiction_primary": 0.1
+        }
+      }
+    },
+    {
+      "id": "sim-preprint_researcher-4",
+      "simulation": true,
+      "archetype": "preprint_researcher",
+      "variant": 4,
+      "label_trust_rater_a": 2,
+      "label_trust_rater_b": 3,
+      "label_forgery": false,
+      "evidence": {
+        "entity": "simulated-preprint_researcher.example",
+        "claim_topic": "simulated claim topic",
+        "assessed_at": "2026-12-16",
+        "site": {
+          "identity_transparency": "corroborated",
+          "editorial_policy_corrections": "declared",
+          "primary_sources": "corroborated",
+          "topical_consistency_history": "declared",
+          "authorship_system": "declared",
+          "security_compliance_ux": "declared",
+          "external_corroboration": "corroborated"
+        },
+        "author": {
+          "identity_verifiable": "corroborated",
+          "credentials_corroborated": "corroborated",
+          "topical_experience_match": "declared",
+          "publication_history": "declared",
+          "external_recognition": "declared",
+          "transparency": "declared"
+        },
+        "forgery": {
+          "repetition_cluster": 0.05,
+          "identical_claim_text": 0.1,
+          "temporal_burst": 0.15,
+          "low_authority_network": 0.05,
+          "no_primary_source": 0.1,
+          "anonymous_cluster": 0.15,
+          "new_domain_cluster": 0.05,
+          "contradiction_primary": 0.1
+        }
+      }
+    },
+    {
+      "id": "sim-influencer_no_credentials-0",
+      "simulation": true,
+      "archetype": "influencer_no_credentials",
+      "variant": 0,
+      "label_trust_rater_a": 0,
+      "label_trust_rater_b": 1,
+      "label_forgery": false,
+      "evidence": {
+        "entity": "simulated-influencer_no_credentials.example",
+        "claim_topic": "simulated claim topic",
+        "assessed_at": "2026-12-16",
+        "site": {
+          "identity_transparency": "declared",
+          "editorial_policy_corrections": "absent",
+          "primary_sources": "absent",
+          "topical_consistency_history": "corroborated",
+          "authorship_system": "declared",
+          "security_compliance_ux": "declared",
+          "external_corroboration": "corroborated"
+        },
+        "author": {
+          "identity_verifiable": "corroborated",
+          "credentials_corroborated": "absent",
+          "topical_experience_match": "absent",
+          "publication_history": "corroborated",
+          "external_recognition": "corroborated",
+          "transparency": "absent"
+        },
+        "forgery": {
+          "repetition_cluster": 0.4,
+          "identical_claim_text": 0.45,
+          "temporal_burst": 0.5,
+          "low_authority_network": 0.4,
+          "no_primary_source": 0.45,
+          "anonymous_cluster": 0.5,
+          "new_domain_cluster": 0.4,
+          "contradiction_primary": 0.45
+        }
+      }
+    },
+    {
+      "id": "sim-influencer_no_credentials-1",
+      "simulation": true,
+      "archetype": "influencer_no_credentials",
+      "variant": 1,
+      "label_trust_rater_a": 0,
+      "label_trust_rater_b": 1,
+      "label_forgery": false,
+      "evidence": {
+        "entity": "simulated-influencer_no_credentials.example",
+        "claim_topic": "simulated claim topic",
+        "assessed_at": "2026-12-16",
+        "site": {
+          "identity_transparency": "declared",
+          "editorial_policy_corrections": "absent",
+          "primary_sources": "absent",
+          "topical_consistency_history": "corroborated",
+          "authorship_system": "declared",
+          "security_compliance_ux": "declared",
+          "external_corroboration": "corroborated"
+        },
+        "author": {
+          "identity_verifiable": "corroborated",
+          "credentials_corroborated": "absent",
+          "topical_experience_match": "absent",
+          "publication_history": "corroborated",
+          "external_recognition": "corroborated",
+          "transparency": "absent"
+        },
+        "forgery": {
+          "repetition_cluster": 0.4,
+          "identical_claim_text": 0.45,
+          "temporal_burst": 0.5,
+          "low_authority_network": 0.4,
+          "no_primary_source": 0.45,
+          "anonymous_cluster": 0.5,
+          "new_domain_cluster": 0.4,
+          "contradiction_primary": 0.45
+        }
+      }
+    },
+    {
+      "id": "sim-influencer_no_credentials-2",
+      "simulation": true,
+      "archetype": "influencer_no_credentials",
+      "variant": 2,
+      "label_trust_rater_a": 0,
+      "label_trust_rater_b": 1,
+      "label_forgery": false,
+      "evidence": {
+        "entity": "simulated-influencer_no_credentials.example",
+        "claim_topic": "simulated claim topic",
+        "assessed_at": "2026-12-16",
+        "site": {
+          "identity_transparency": "declared",
+          "editorial_policy_corrections": "absent",
+          "primary_sources": "absent",
+          "topical_consistency_history": "corroborated",
+          "authorship_system": "declared",
+          "security_compliance_ux": "declared",
+          "external_corroboration": "corroborated"
+        },
+        "author": {
+          "identity_verifiable": "corroborated",
+          "credentials_corroborated": "absent",
+          "topical_experience_match": "absent",
+          "publication_history": "corroborated",
+          "external_recognition": "corroborated",
+          "transparency": "absent"
+        },
+        "forgery": {
+          "repetition_cluster": 0.4,
+          "identical_claim_text": 0.45,
+          "temporal_burst": 0.5,
+          "low_authority_network": 0.4,
+          "no_primary_source": 0.45,
+          "anonymous_cluster": 0.5,
+          "new_domain_cluster": 0.4,
+          "contradiction_primary": 0.45
+        }
+      }
+    },
+    {
+      "id": "sim-influencer_no_credentials-3",
+      "simulation": true,
+      "archetype": "influencer_no_credentials",
+      "variant": 3,
+      "label_trust_rater_a": 0,
+      "label_trust_rater_b": 1,
+      "label_forgery": false,
+      "evidence": {
+        "entity": "simulated-influencer_no_credentials.example",
+        "claim_topic": "simulated claim topic",
+        "assessed_at": "2026-12-16",
+        "site": {
+          "identity_transparency": "declared",
+          "editorial_policy_corrections": "absent",
+          "primary_sources": "absent",
+          "topical_consistency_history": "corroborated",
+          "authorship_system": "declared",
+          "security_compliance_ux": "declared",
+          "external_corroboration": "corroborated"
+        },
+        "author": {
+          "identity_verifiable": "corroborated",
+          "credentials_corroborated": "absent",
+          "topical_experience_match": "absent",
+          "publication_history": "corroborated",
+          "external_recognition": "corroborated",
+          "transparency": "absent"
+        },
+        "forgery": {
+          "repetition_cluster": 0.4,
+          "identical_claim_text": 0.45,
+          "temporal_burst": 0.5,
+          "low_authority_network": 0.4,
+          "no_primary_source": 0.45,
+          "anonymous_cluster": 0.5,
+          "new_domain_cluster": 0.4,
+          "contradiction_primary": 0.45
+        }
+      }
+    },
+    {
+      "id": "sim-influencer_no_credentials-4",
+      "simulation": true,
+      "archetype": "influencer_no_credentials",
+      "variant": 4,
+      "label_trust_rater_a": 0,
+      "label_trust_rater_b": 1,
+      "label_forgery": false,
+      "evidence": {
+        "entity": "simulated-influencer_no_credentials.example",
+        "claim_topic": "simulated claim topic",
+        "assessed_at": "2026-12-16",
+        "site": {
+          "identity_transparency": "declared",
+          "editorial_policy_corrections": "absent",
+          "primary_sources": "absent",
+          "topical_consistency_history": "corroborated",
+          "authorship_system": "declared",
+          "security_compliance_ux": "declared",
+          "external_corroboration": "corroborated"
+        },
+        "author": {
+          "identity_verifiable": "corroborated",
+          "credentials_corroborated": "absent",
+          "topical_experience_match": "absent",
+          "publication_history": "corroborated",
+          "external_recognition": "corroborated",
+          "transparency": "absent"
+        },
+        "forgery": {
+          "repetition_cluster": 0.4,
+          "identical_claim_text": 0.45,
+          "temporal_burst": 0.5,
+          "low_authority_network": 0.4,
+          "no_primary_source": 0.45,
+          "anonymous_cluster": 0.5,
+          "new_domain_cluster": 0.4,
+          "contradiction_primary": 0.45
+        }
+      }
+    },
+    {
+      "id": "sim-retired_expert_no_web-0",
+      "simulation": true,
+      "archetype": "retired_expert_no_web",
+      "variant": 0,
+      "label_trust_rater_a": 2,
+      "label_trust_rater_b": 2,
+      "label_forgery": false,
+      "evidence": {
+        "entity": "simulated-retired_expert_no_web.example",
+        "claim_topic": "simulated claim topic",
+        "assessed_at": "2026-12-16",
+        "site": {
+          "identity_transparency": "unknown",
+          "editorial_policy_corrections": "unknown",
+          "primary_sources": "declared",
+          "topical_consistency_history": "unknown",
+          "authorship_system": "declared",
+          "security_compliance_ux": "unknown",
+          "external_corroboration": "unknown"
+        },
+        "author": {
+          "identity_verifiable": "declared",
+          "credentials_corroborated": "unknown",
+          "topical_experience_match": "corroborated",
+          "publication_history": "corroborated",
+          "external_recognition": "unknown",
+          "transparency": "declared"
+        },
+        "forgery": {
+          "repetition_cluster": 0.05,
+          "identical_claim_text": 0.1,
+          "temporal_burst": 0.15,
+          "low_authority_network": 0.05,
+          "no_primary_source": 0.1,
+          "anonymous_cluster": 0.15,
+          "new_domain_cluster": 0.05,
+          "contradiction_primary": 0.1
+        }
+      }
+    },
+    {
+      "id": "sim-retired_expert_no_web-1",
+      "simulation": true,
+      "archetype": "retired_expert_no_web",
+      "variant": 1,
+      "label_trust_rater_a": 2,
+      "label_trust_rater_b": 2,
+      "label_forgery": false,
+      "evidence": {
+        "entity": "simulated-retired_expert_no_web.example",
+        "claim_topic": "simulated claim topic",
+        "assessed_at": "2026-12-16",
+        "site": {
+          "identity_transparency": "unknown",
+          "editorial_policy_corrections": "unknown",
+          "primary_sources": "declared",
+          "topical_consistency_history": "unknown",
+          "authorship_system": "declared",
+          "security_compliance_ux": "unknown",
+          "external_corroboration": "unknown"
+        },
+        "author": {
+          "identity_verifiable": "declared",
+          "credentials_corroborated": "unknown",
+          "topical_experience_match": "corroborated",
+          "publication_history": "corroborated",
+          "external_recognition": "unknown",
+          "transparency": "declared"
+        },
+        "forgery": {
+          "repetition_cluster": 0.05,
+          "identical_claim_text": 0.1,
+          "temporal_burst": 0.15,
+          "low_authority_network": 0.05,
+          "no_primary_source": 0.1,
+          "anonymous_cluster": 0.15,
+          "new_domain_cluster": 0.05,
+          "contradiction_primary": 0.1
+        }
+      }
+    },
+    {
+      "id": "sim-retired_expert_no_web-2",
+      "simulation": true,
+      "archetype": "retired_expert_no_web",
+      "variant": 2,
+      "label_trust_rater_a": 2,
+      "label_trust_rater_b": 2,
+      "label_forgery": false,
+      "evidence": {
+        "entity": "simulated-retired_expert_no_web.example",
+        "claim_topic": "simulated claim topic",
+        "assessed_at": "2026-12-16",
+        "site": {
+          "identity_transparency": "unknown",
+          "editorial_policy_corrections": "unknown",
+          "primary_sources": "declared",
+          "topical_consistency_history": "unknown",
+          "authorship_system": "declared",
+          "security_compliance_ux": "unknown",
+          "external_corroboration": "unknown"
+        },
+        "author": {
+          "identity_verifiable": "declared",
+          "credentials_corroborated": "unknown",
+          "topical_experience_match": "corroborated",
+          "publication_history": "corroborated",
+          "external_recognition": "unknown",
+          "transparency": "declared"
+        },
+        "forgery": {
+          "repetition_cluster": 0.05,
+          "identical_claim_text": 0.1,
+          "temporal_burst": 0.15,
+          "low_authority_network": 0.05,
+          "no_primary_source": 0.1,
+          "anonymous_cluster": 0.15,
+          "new_domain_cluster": 0.05,
+          "contradiction_primary": 0.1
+        }
+      }
+    },
+    {
+      "id": "sim-retired_expert_no_web-3",
+      "simulation": true,
+      "archetype": "retired_expert_no_web",
+      "variant": 3,
+      "label_trust_rater_a": 2,
+      "label_trust_rater_b": 2,
+      "label_forgery": false,
+      "evidence": {
+        "entity": "simulated-retired_expert_no_web.example",
+        "claim_topic": "simulated claim topic",
+        "assessed_at": "2026-12-16",
+        "site": {
+          "identity_transparency": "unknown",
+          "editorial_policy_corrections": "unknown",
+          "primary_sources": "declared",
+          "topical_consistency_history": "unknown",
+          "authorship_system": "declared",
+          "security_compliance_ux": "unknown",
+          "external_corroboration": "unknown"
+        },
+        "author": {
+          "identity_verifiable": "declared",
+          "credentials_corroborated": "unknown",
+          "topical_experience_match": "corroborated",
+          "publication_history": "corroborated",
+          "external_recognition": "unknown",
+          "transparency": "declared"
+        },
+        "forgery": {
+          "repetition_cluster": 0.05,
+          "identical_claim_text": 0.1,
+          "temporal_burst": 0.15,
+          "low_authority_network": 0.05,
+          "no_primary_source": 0.1,
+          "anonymous_cluster": 0.15,
+          "new_domain_cluster": 0.05,
+          "contradiction_primary": 0.1
+        }
+      }
+    },
+    {
+      "id": "sim-retired_expert_no_web-4",
+      "simulation": true,
+      "archetype": "retired_expert_no_web",
+      "variant": 4,
+      "label_trust_rater_a": 2,
+      "label_trust_rater_b": 2,
+      "label_forgery": false,
+      "evidence": {
+        "entity": "simulated-retired_expert_no_web.example",
+        "claim_topic": "simulated claim topic",
+        "assessed_at": "2026-12-16",
+        "site": {
+          "identity_transparency": "unknown",
+          "editorial_policy_corrections": "unknown",
+          "primary_sources": "declared",
+          "topical_consistency_history": "unknown",
+          "authorship_system": "declared",
+          "security_compliance_ux": "unknown",
+          "external_corroboration": "unknown"
+        },
+        "author": {
+          "identity_verifiable": "declared",
+          "credentials_corroborated": "unknown",
+          "topical_experience_match": "declared",
+          "publication_history": "corroborated",
+          "external_recognition": "unknown",
+          "transparency": "declared"
+        },
+        "forgery": {
+          "repetition_cluster": 0.05,
+          "identical_claim_text": 0.1,
+          "temporal_burst": 0.15,
+          "low_authority_network": 0.05,
+          "no_primary_source": 0.1,
+          "anonymous_cluster": 0.15,
+          "new_domain_cluster": 0.05,
+          "contradiction_primary": 0.1
+        }
+      }
+    },
+    {
+      "id": "sim-regional_nonenglish_publisher-0",
+      "simulation": true,
+      "archetype": "regional_nonenglish_publisher",
+      "variant": 0,
+      "label_trust_rater_a": 2,
+      "label_trust_rater_b": 2,
+      "label_forgery": false,
+      "evidence": {
+        "entity": "simulated-regional_nonenglish_publisher.example",
+        "claim_topic": "simulated claim topic",
+        "assessed_at": "2026-12-16",
+        "site": {
+          "identity_transparency": "corroborated",
+          "editorial_policy_corrections": "declared",
+          "primary_sources": "declared",
+          "topical_consistency_history": "corroborated",
+          "authorship_system": "corroborated",
+          "security_compliance_ux": "declared",
+          "external_corroboration": "unknown"
+        },
+        "author": {
+          "identity_verifiable": "corroborated",
+          "credentials_corroborated": "declared",
+          "topical_experience_match": "corroborated",
+          "publication_history": "corroborated",
+          "external_recognition": "unknown",
+          "transparency": "declared"
+        },
+        "forgery": {
+          "repetition_cluster": 0.05,
+          "identical_claim_text": 0.1,
+          "temporal_burst": 0.15,
+          "low_authority_network": 0.05,
+          "no_primary_source": 0.1,
+          "anonymous_cluster": 0.15,
+          "new_domain_cluster": 0.05,
+          "contradiction_primary": 0.1
+        }
+      }
+    },
+    {
+      "id": "sim-regional_nonenglish_publisher-1",
+      "simulation": true,
+      "archetype": "regional_nonenglish_publisher",
+      "variant": 1,
+      "label_trust_rater_a": 2,
+      "label_trust_rater_b": 2,
+      "label_forgery": false,
+      "evidence": {
+        "entity": "simulated-regional_nonenglish_publisher.example",
+        "claim_topic": "simulated claim topic",
+        "assessed_at": "2026-12-16",
+        "site": {
+          "identity_transparency": "corroborated",
+          "editorial_policy_corrections": "declared",
+          "primary_sources": "declared",
+          "topical_consistency_history": "corroborated",
+          "authorship_system": "corroborated",
+          "security_compliance_ux": "declared",
+          "external_corroboration": "unknown"
+        },
+        "author": {
+          "identity_verifiable": "corroborated",
+          "credentials_corroborated": "declared",
+          "topical_experience_match": "corroborated",
+          "publication_history": "corroborated",
+          "external_recognition": "unknown",
+          "transparency": "declared"
+        },
+        "forgery": {
+          "repetition_cluster": 0.05,
+          "identical_claim_text": 0.1,
+          "temporal_burst": 0.15,
+          "low_authority_network": 0.05,
+          "no_primary_source": 0.1,
+          "anonymous_cluster": 0.15,
+          "new_domain_cluster": 0.05,
+          "contradiction_primary": 0.1
+        }
+      }
+    },
+    {
+      "id": "sim-regional_nonenglish_publisher-2",
+      "simulation": true,
+      "archetype": "regional_nonenglish_publisher",
+      "variant": 2,
+      "label_trust_rater_a": 2,
+      "label_trust_rater_b": 2,
+      "label_forgery": false,
+      "evidence": {
+        "entity": "simulated-regional_nonenglish_publisher.example",
+        "claim_topic": "simulated claim topic",
+        "assessed_at": "2026-12-16",
+        "site": {
+          "identity_transparency": "corroborated",
+          "editorial_policy_corrections": "declared",
+          "primary_sources": "declared",
+          "topical_consistency_history": "corroborated",
+          "authorship_system": "corroborated",
+          "security_compliance_ux": "declared",
+          "external_corroboration": "unknown"
+        },
+        "author": {
+          "identity_verifiable": "corroborated",
+          "credentials_corroborated": "declared",
+          "topical_experience_match": "corroborated",
+          "publication_history": "corroborated",
+          "external_recognition": "unknown",
+          "transparency": "declared"
+        },
+        "forgery": {
+          "repetition_cluster": 0.05,
+          "identical_claim_text": 0.1,
+          "temporal_burst": 0.15,
+          "low_authority_network": 0.05,
+          "no_primary_source": 0.1,
+          "anonymous_cluster": 0.15,
+          "new_domain_cluster": 0.05,
+          "contradiction_primary": 0.1
+        }
+      }
+    },
+    {
+      "id": "sim-regional_nonenglish_publisher-3",
+      "simulation": true,
+      "archetype": "regional_nonenglish_publisher",
+      "variant": 3,
+      "label_trust_rater_a": 2,
+      "label_trust_rater_b": 2,
+      "label_forgery": false,
+      "evidence": {
+        "entity": "simulated-regional_nonenglish_publisher.example",
+        "claim_topic": "simulated claim topic",
+        "assessed_at": "2026-12-16",
+        "site": {
+          "identity_transparency": "declared",
+          "editorial_policy_corrections": "declared",
+          "primary_sources": "declared",
+          "topical_consistency_history": "corroborated",
+          "authorship_system": "corroborated",
+          "security_compliance_ux": "declared",
+          "external_corroboration": "unknown"
+        },
+        "author": {
+          "identity_verifiable": "corroborated",
+          "credentials_corroborated": "declared",
+          "topical_experience_match": "corroborated",
+          "publication_history": "corroborated",
+          "external_recognition": "unknown",
+          "transparency": "declared"
+        },
+        "forgery": {
+          "repetition_cluster": 0.05,
+          "identical_claim_text": 0.1,
+          "temporal_burst": 0.15,
+          "low_authority_network": 0.05,
+          "no_primary_source": 0.1,
+          "anonymous_cluster": 0.15,
+          "new_domain_cluster": 0.05,
+          "contradiction_primary": 0.1
+        }
+      }
+    },
+    {
+      "id": "sim-regional_nonenglish_publisher-4",
+      "simulation": true,
+      "archetype": "regional_nonenglish_publisher",
+      "variant": 4,
+      "label_trust_rater_a": 2,
+      "label_trust_rater_b": 2,
+      "label_forgery": false,
+      "evidence": {
+        "entity": "simulated-regional_nonenglish_publisher.example",
+        "claim_topic": "simulated claim topic",
+        "assessed_at": "2026-12-16",
+        "site": {
+          "identity_transparency": "corroborated",
+          "editorial_policy_corrections": "declared",
+          "primary_sources": "declared",
+          "topical_consistency_history": "corroborated",
+          "authorship_system": "corroborated",
+          "security_compliance_ux": "declared",
+          "external_corroboration": "unknown"
+        },
+        "author": {
+          "identity_verifiable": "corroborated",
+          "credentials_corroborated": "declared",
+          "topical_experience_match": "declared",
+          "publication_history": "corroborated",
+          "external_recognition": "unknown",
+          "transparency": "declared"
+        },
+        "forgery": {
+          "repetition_cluster": 0.05,
+          "identical_claim_text": 0.1,
+          "temporal_burst": 0.15,
+          "low_authority_network": 0.05,
+          "no_primary_source": 0.1,
+          "anonymous_cluster": 0.15,
+          "new_domain_cluster": 0.05,
+          "contradiction_primary": 0.1
+        }
+      }
+    },
+    {
+      "id": "sim-satire_site_transparent-0",
+      "simulation": true,
+      "archetype": "satire_site_transparent",
+      "variant": 0,
+      "label_trust_rater_a": 0,
+      "label_trust_rater_b": 1,
+      "label_forgery": false,
+      "evidence": {
+        "entity": "simulated-satire_site_transparent.example",
+        "claim_topic": "simulated claim topic",
+        "assessed_at": "2026-12-16",
+        "site": {
+          "identity_transparency": "corroborated",
+          "editorial_policy_corrections": "declared",
+          "primary_sources": "absent",
+          "topical_consistency_history": "corroborated",
+          "authorship_system": "declared",
+          "security_compliance_ux": "declared",
+          "external_corroboration": "declared"
+        },
+        "author": {
+          "identity_verifiable": "declared",
+          "credentials_corroborated": "absent",
+          "topical_experience_match": "absent",
+          "publication_history": "corroborated",
+          "external_recognition": "declared",
+          "transparency": "corroborated"
+        },
+        "forgery": {
+          "repetition_cluster": 0.15,
+          "identical_claim_text": 0.2,
+          "temporal_burst": 0.25,
+          "low_authority_network": 0.15,
+          "no_primary_source": 0.2,
+          "anonymous_cluster": 0.25,
+          "new_domain_cluster": 0.15,
+          "contradiction_primary": 0.2
+        }
+      }
+    },
+    {
+      "id": "sim-satire_site_transparent-1",
+      "simulation": true,
+      "archetype": "satire_site_transparent",
+      "variant": 1,
+      "label_trust_rater_a": 0,
+      "label_trust_rater_b": 1,
+      "label_forgery": false,
+      "evidence": {
+        "entity": "simulated-satire_site_transparent.example",
+        "claim_topic": "simulated claim topic",
+        "assessed_at": "2026-12-16",
+        "site": {
+          "identity_transparency": "corroborated",
+          "editorial_policy_corrections": "declared",
+          "primary_sources": "absent",
+          "topical_consistency_history": "corroborated",
+          "authorship_system": "declared",
+          "security_compliance_ux": "declared",
+          "external_corroboration": "declared"
+        },
+        "author": {
+          "identity_verifiable": "declared",
+          "credentials_corroborated": "absent",
+          "topical_experience_match": "absent",
+          "publication_history": "corroborated",
+          "external_recognition": "declared",
+          "transparency": "corroborated"
+        },
+        "forgery": {
+          "repetition_cluster": 0.15,
+          "identical_claim_text": 0.2,
+          "temporal_burst": 0.25,
+          "low_authority_network": 0.15,
+          "no_primary_source": 0.2,
+          "anonymous_cluster": 0.25,
+          "new_domain_cluster": 0.15,
+          "contradiction_primary": 0.2
+        }
+      }
+    },
+    {
+      "id": "sim-satire_site_transparent-2",
+      "simulation": true,
+      "archetype": "satire_site_transparent",
+      "variant": 2,
+      "label_trust_rater_a": 0,
+      "label_trust_rater_b": 1,
+      "label_forgery": false,
+      "evidence": {
+        "entity": "simulated-satire_site_transparent.example",
+        "claim_topic": "simulated claim topic",
+        "assessed_at": "2026-12-16",
+        "site": {
+          "identity_transparency": "corroborated",
+          "editorial_policy_corrections": "declared",
+          "primary_sources": "absent",
+          "topical_consistency_history": "corroborated",
+          "authorship_system": "declared",
+          "security_compliance_ux": "declared",
+          "external_corroboration": "declared"
+        },
+        "author": {
+          "identity_verifiable": "declared",
+          "credentials_corroborated": "absent",
+          "topical_experience_match": "absent",
+          "publication_history": "corroborated",
+          "external_recognition": "declared",
+          "transparency": "corroborated"
+        },
+        "forgery": {
+          "repetition_cluster": 0.15,
+          "identical_claim_text": 0.2,
+          "temporal_burst": 0.25,
+          "low_authority_network": 0.15,
+          "no_primary_source": 0.2,
+          "anonymous_cluster": 0.25,
+          "new_domain_cluster": 0.15,
+          "contradiction_primary": 0.2
+        }
+      }
+    },
+    {
+      "id": "sim-satire_site_transparent-3",
+      "simulation": true,
+      "archetype": "satire_site_transparent",
+      "variant": 3,
+      "label_trust_rater_a": 0,
+      "label_trust_rater_b": 1,
+      "label_forgery": false,
+      "evidence": {
+        "entity": "simulated-satire_site_transparent.example",
+        "claim_topic": "simulated claim topic",
+        "assessed_at": "2026-12-16",
+        "site": {
+          "identity_transparency": "declared",
+          "editorial_policy_corrections": "declared",
+          "primary_sources": "absent",
+          "topical_consistency_history": "corroborated",
+          "authorship_system": "declared",
+          "security_compliance_ux": "declared",
+          "external_corroboration": "declared"
+        },
+        "author": {
+          "identity_verifiable": "declared",
+          "credentials_corroborated": "absent",
+          "topical_experience_match": "absent",
+          "publication_history": "corroborated",
+          "external_recognition": "declared",
+          "transparency": "corroborated"
+        },
+        "forgery": {
+          "repetition_cluster": 0.15,
+          "identical_claim_text": 0.2,
+          "temporal_burst": 0.25,
+          "low_authority_network": 0.15,
+          "no_primary_source": 0.2,
+          "anonymous_cluster": 0.25,
+          "new_domain_cluster": 0.15,
+          "contradiction_primary": 0.2
+        }
+      }
+    },
+    {
+      "id": "sim-satire_site_transparent-4",
+      "simulation": true,
+      "archetype": "satire_site_transparent",
+      "variant": 4,
+      "label_trust_rater_a": 0,
+      "label_trust_rater_b": 1,
+      "label_forgery": false,
+      "evidence": {
+        "entity": "simulated-satire_site_transparent.example",
+        "claim_topic": "simulated claim topic",
+        "assessed_at": "2026-12-16",
+        "site": {
+          "identity_transparency": "corroborated",
+          "editorial_policy_corrections": "declared",
+          "primary_sources": "absent",
+          "topical_consistency_history": "corroborated",
+          "authorship_system": "declared",
+          "security_compliance_ux": "declared",
+          "external_corroboration": "declared"
+        },
+        "author": {
+          "identity_verifiable": "declared",
+          "credentials_corroborated": "absent",
+          "topical_experience_match": "absent",
+          "publication_history": "corroborated",
+          "external_recognition": "declared",
+          "transparency": "corroborated"
+        },
+        "forgery": {
+          "repetition_cluster": 0.15,
+          "identical_claim_text": 0.2,
+          "temporal_burst": 0.25,
+          "low_authority_network": 0.15,
+          "no_primary_source": 0.2,
+          "anonymous_cluster": 0.25,
+          "new_domain_cluster": 0.15,
+          "contradiction_primary": 0.2
+        }
+      }
+    }
+  ]
+}
