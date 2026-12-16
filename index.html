@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Open Citation Share — E-E-A-T Checker</title>
+<meta name="description" content="Free open checker: two-stage site + author E-E-A-T verification and forgery-risk pattern score. Runs entirely in your browser; nothing is uploaded.">
+<style>body{font-family:system-ui,sans-serif;max-width:820px;margin:2rem auto;padding:0 1rem;line-height:1.5}textarea{width:100%;min-height:260px;font-family:monospace}button{padding:.6rem 1.2rem;font-size:1rem;cursor:pointer}pre{background:#111;color:#eee;padding:1rem;overflow:auto;border-radius:8px}.note{color:#555}</style>
+</head><body>
+<h1>Open Citation Share — E-E-A-T Checker</h1>
+<p>Who AI answers credit, measured publicly. Paste evidence JSON below and assess it.
+<strong>Everything runs in your browser — nothing is uploaded or stored.</strong></p>
+<p class="note">Two stages: Site E-E-A-T and Author E-E-A-T (0–100 each).
+Veracity Weight = √(site × author). Forgery Risk is a separate pattern
+indicator for audit, never an accusation. Unknown evidence is excluded and
+lowers confidence; it never penalizes a score. This measures
+<em>verifiability</em>, not truth, ranking, or citation guarantees.</p>
+<p><label for="ev"><strong>Evidence JSON</strong></label></p>
+<textarea id="ev"></textarea>
+<p><button id="run">Assess evidence</button>
+<button id="example">Load strong example</button>
+<button id="forged">Load forged-cluster example</button></p>
+<pre id="out" aria-live="polite">Result will appear here.</pre>
+<p class="note">Method: <a href="https://github.com/camillodantas/open-citation-share">github.com/camillodantas/open-citation-share</a>
+· weights eeat-weights/v1 · by Camillo Dantas</p>
+<script>
+const SITE={identity_transparency:15,editorial_policy_corrections:15,primary_sources:20,topical_consistency_history:10,authorship_system:15,security_compliance_ux:10,external_corroboration:15};
+const AUTHOR={identity_verifiable:20,credentials_corroborated:25,topical_experience_match:20,publication_history:15,external_recognition:10,transparency:10};
+const FORGERY={repetition_cluster:20,identical_claim_text:15,temporal_burst:15,low_authority_network:15,no_primary_source:15,anonymous_cluster:10,new_domain_cluster:5,contradiction_primary:5};
+const LEVELS={corroborated:1,declared:.5,absent:0};
+function level(v){if(v&&typeof v==="object")v=v.level;if(typeof v!=="string")return null;v=v.trim().toLowerCase();return v in LEVELS?LEVELS[v]:null}
+function stage(obj,weights){let got=0,seen=0;const fix=[];for(const[k,w]of Object.entries(weights)){const l=level(obj?obj[k]:null);if(l===null)continue;seen+=w;got+=w*l;if(l<1)fix.push(k)}return{score:seen?+(100*got/seen).toFixed(1):null,confidence:+(seen/100).toFixed(3),fix}}
+function assess(e){const site=stage(e.site,SITE),author=stage(e.author,AUTHOR);
+ let forgery=null,fseen=0,fgot=0;for(const[k,w]of Object.entries(FORGERY)){const v=e.forgery?e.forgery[k]:null;if(typeof v!=="number"||v<0||v>1)continue;fseen+=w;fgot+=w*v}
+ if(fseen)forgery=+(100*fgot/fseen).toFixed(1);
+ const publishable=site.score!==null&&author.score!==null&&site.confidence>=.5&&author.confidence>=.5;
+ const vw=publishable?+Math.sqrt(site.score*author.score).toFixed(1):null;
+ return{entity:e.entity||null,site_eeat:site,author_eeat:author,veracity_weight:vw,
+  provisional:!publishable,forgery_risk:forgery,
+  risk_adjusted_weight:(vw!==null&&forgery!==null&&fseen>=50)?+(vw*(1-forgery/100)).toFixed(1):null,
+  audit_warning:forgery!==null&&forgery>=50?"Elevated forgery pattern — human audit required before any public claim.":null,
+  weights_version:"eeat-weights/v1"}}
+const strong={entity:"example-magazine.example",claim_topic:"health information",
+ site:{identity_transparency:"corroborated",editorial_policy_corrections:"declared",primary_sources:"corroborated",topical_consistency_history:"declared",authorship_system:"corroborated",security_compliance_ux:"declared",external_corroboration:"declared"},
+ author:{identity_verifiable:"corroborated",credentials_corroborated:"corroborated",topical_experience_match:"corroborated",publication_history:"declared",external_recognition:"declared",transparency:"declared"},
+ forgery:{repetition_cluster:.1,identical_claim_text:0,temporal_burst:0,low_authority_network:.1,no_primary_source:0,anonymous_cluster:0,new_domain_cluster:0,contradiction_primary:0}};
+const forged={entity:"forged-cluster.example",
+ site:{identity_transparency:"absent",editorial_policy_corrections:"absent",primary_sources:"absent",topical_consistency_history:"declared",authorship_system:"absent",security_compliance_ux:"absent",external_corroboration:"absent"},
+ author:{identity_verifiable:"absent",credentials_corroborated:"absent",topical_experience_match:"absent",publication_history:"absent",external_recognition:"absent",transparency:"absent"},
+ forgery:{repetition_cluster:1,identical_claim_text:1,temporal_burst:1,low_authority_network:1,no_primary_source:1,anonymous_cluster:1,new_domain_cluster:.5,contradiction_primary:0}};
+const ev=document.getElementById("ev"),out=document.getElementById("out");
+ev.value=JSON.stringify(strong,null,2);
+document.getElementById("example").onclick=()=>ev.value=JSON.stringify(strong,null,2);
+document.getElementById("forged").onclick=()=>ev.value=JSON.stringify(forged,null,2);
+document.getElementById("run").onclick=()=>{try{const e=JSON.parse(ev.value);if(!e||typeof e!=="object"||Array.isArray(e))throw new Error("evidence must be a JSON object");out.textContent=JSON.stringify(assess(e),null,2)}catch(err){out.textContent="Could not assess: "+err.message}};
+</script></body></html>
