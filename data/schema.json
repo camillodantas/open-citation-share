@@ -1,0 +1,464 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OpenCitationShareRecord",
+  "type": "object",
+  "properties": {
+    "wave": {
+      "type": "string"
+    },
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "surface": {
+      "type": "string"
+    },
+    "locale": {
+      "type": "string"
+    },
+    "query_id": {
+      "type": "string"
+    },
+    "query": {
+      "type": "string"
+    },
+    "cited_url": {
+      "type": "string"
+    },
+    "cited_domain": {
+      "type": "string"
+    },
+    "publisher_type": {
+      "type": "string"
+    },
+    "author_named": {
+      "type": "boolean"
+    },
+    "authorship_signals": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "citation_position": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "distortion_flag": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "claim_topic": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "eeat_weights_version": {
+      "type": "string",
+      "examples": [
+        "eeat-weights/v1"
+      ]
+    },
+    "site_eeat": {
+      "type": "object",
+      "properties": {
+        "score": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 100
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "signals": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "weight": {
+                "type": "number"
+              },
+              "value": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0,
+                "maximum": 1
+              },
+              "evidence_url": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "evidence": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "assessed_at": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date"
+              }
+            },
+            "required": [
+              "weight",
+              "value"
+            ]
+          }
+        },
+        "score_range": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "Veracity Weight bounds if unknown signals resolve absent (min) vs corroborated (max); null when insufficient evidence"
+        }
+      },
+      "required": [
+        "score",
+        "confidence"
+      ]
+    },
+    "author_eeat": {
+      "type": "object",
+      "properties": {
+        "score": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 100
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "signals": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "weight": {
+                "type": "number"
+              },
+              "value": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0,
+                "maximum": 1
+              },
+              "evidence_url": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "evidence": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "assessed_at": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date"
+              }
+            },
+            "required": [
+              "weight",
+              "value"
+            ]
+          }
+        },
+        "score_range": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "Veracity Weight bounds if unknown signals resolve absent (min) vs corroborated (max); null when insufficient evidence"
+        }
+      },
+      "required": [
+        "score",
+        "confidence"
+      ]
+    },
+    "veracity_weight": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 100
+    },
+    "risk_adjusted_weight": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Veracity Weight discounted by Forgery Risk: VW x (1 - forgery_score/100). Published only when VW is published and Forgery Risk confidence >= 0.5; null otherwise. Separate field — veracity_weight itself is unchanged. Simulated calibration (docs/CALIBRATION-SIMULATED.md) showed a declared-everything SEO farm scores VW 50 like a small expert blog; only the risk discount separates them."
+    },
+    "verification_status": {
+      "type": "string",
+      "enum": [
+        "complete",
+        "insufficient_evidence"
+      ]
+    },
+    "forgery_risk": {
+      "type": "object",
+      "properties": {
+        "score": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 100
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "band": {
+          "type": "string",
+          "enum": [
+            "low",
+            "mixed",
+            "elevated",
+            "high",
+            "insufficient_evidence"
+          ]
+        }
+      },
+      "required": [
+        "score",
+        "confidence",
+        "band"
+      ]
+    },
+    "external_reputation": {
+      "type": "object",
+      "description": "Review-platform sentiment degree, separate from veracity_weight. Platforms are regional (Reclame Aqui=BR, BBB/Yelp=US/CA, Trusted Shops=DACH, HelloPeter=ZA, Trustpilot/Google=global; TripAdvisor/G2/Glassdoor are sector platforms). Absence, or a platform not operating in the entity's country, is unknown/not-applicable: excluded, never a penalty. Confidence denominator is the applicable platform set for country (+sector).",
+      "properties": {
+        "score": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 100
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "band": {
+          "type": "string",
+          "enum": [
+            "poor",
+            "mixed",
+            "good",
+            "excellent",
+            "not_assessed"
+          ]
+        },
+        "signals": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "weight": {
+                "type": "number"
+              },
+              "value": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0,
+                "maximum": 1
+              },
+              "evidence_url": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "name": {
+                "type": "string"
+              },
+              "category": {
+                "type": "string"
+              },
+              "applicable": {
+                "type": "boolean"
+              },
+              "evidence": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "review_count": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "assessed_at": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date"
+              }
+            },
+            "required": [
+              "weight",
+              "value"
+            ]
+          }
+        },
+        "country": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "ISO alpha-2 country the applicable-platform set was computed for"
+        },
+        "sector": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "applicable_platforms": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "assessed_platforms": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "excluded_platforms": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "score",
+        "confidence",
+        "band"
+      ]
+    },
+    "assessed_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
+    },
+    "veracity_confidence": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "veracity_weight_range": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "Veracity Weight bounds if unknown signals resolve absent (min) vs corroborated (max); null when insufficient evidence"
+    },
+    "entity": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "complete",
+        "insufficient_evidence"
+      ]
+    },
+    "weights_version": {
+      "type": "string",
+      "examples": [
+        "eeat-weights/v1"
+      ]
+    }
+  },
+  "required": [
+    "wave",
+    "date",
+    "surface",
+    "locale",
+    "query_id",
+    "cited_domain"
+  ]
+}
