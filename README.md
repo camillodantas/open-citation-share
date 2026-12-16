@@ -6,6 +6,9 @@ An open measurement layer that shows which sources AI answers cite — so small 
 
 > AI answers mediate discovery, yet cited sources cannot see how often they are credited, compared with whom, or what that credit is worth. Citability today is weak and manipulable: when many sites repeat false information, AI systems can believe and cite it. Open Citation Share publishes the missing evidence: open dashboards, datasets and methodology, plus two verification stages — **Site E-E-A-T** and **Author E-E-A-T** (real author, public study/work track record) — combined into a published **Veracity Weight**, a separate **Forgery Risk** pattern score, and a separate **External Reputation** degree (regional review-platform sentiment — Reclame Aqui in Brazil, BBB/Yelp in North America, Trusted Shops in DACH, Trustpilot/Google globally, TripAdvisor/G2/Glassdoor by sector — never mixed into factual veracity, and absence from a platform, or a platform not operating in the entity's country, is never a penalty), so repetition of a false claim stops looking like consensus.
 
+**Try the checker (runs in your browser, nothing uploaded):**
+https://camillodantas.github.io/open-citation-share/
+
 ## Why this exists
 
 - Liu et al. (Fudan University, 2026) found that 8 of 10 AI-search platforms cited a fabricated concept within seven days; in a single commercial case, a US$14 purchase produced 13 public posts and one platform cited the planted content within one hour — a single case, not a success rate. Primary source: [*From Public Posts to AI-Search Citations: Measuring the Fragility of AI Search*, arXiv:2610.11932](https://arxiv.org/abs/2610.11932).
@@ -21,6 +24,7 @@ An open measurement layer that shows which sources AI answers cite — so small 
 | `docs/DATASET.md` | Open dataset schema, waves, licensing |
 | `docs/ATTRIBUTION-STANDARD.md` | Draft attribution + verifiable-authorship standard |
 | `docs/EEAT-VERIFICATION.md` | Two-stage site+author E-E-A-T, Veracity Weight, Forgery Risk |
+| `docs/index.html` | Browser checker (GitHub Pages), same weights |
 | `tools/eeat_checker.py` | Working local prototype of the verification scoring |
 | `docs/ROADMAP.md` | Quarterly plan, Jun 2027 – May 2028 |
 | `docs/METRICS.md` | Success metrics and guardrails |
