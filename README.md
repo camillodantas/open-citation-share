@@ -4,7 +4,7 @@
 
 An open measurement layer that shows which sources AI answers cite — so small publishers can prove value, negotiate payment, and stop being invisible.
 
-> AI answers mediate discovery, yet cited sources cannot see how often they are credited, compared with whom, or what that credit is worth. Citability today is weak and manipulable: when many sites repeat false information, AI systems can believe and cite it. Open Citation Share publishes the missing evidence: open dashboards, datasets and methodology, plus two verification stages — **Site E-E-A-T** and **Author E-E-A-T** (real author, public study/work track record) — combined into a published **Veracity Weight**, a separate **Forgery Risk** pattern score, and a separate **External Reputation** degree (regional review-platform sentiment — Reclame Aqui in Brazil, BBB/Yelp in North America, Trusted Shops in DACH, Trustpilot/Google globally, TripAdvisor/G2/Glassdoor by sector — never mixed into factual veracity, and absence from a platform, or a platform not operating in the entity's country, is never a penalty), so repetition of a false claim stops looking like consensus.
+> AI answers mediate discovery, yet cited sources cannot see how often they are credited, compared with whom, or what that credit is worth. Citability today is weak and manipulable: when many sites repeat false information, AI systems can believe and cite it. Open Citation Share is building the missing public evidence layer: today this repository publishes the methodology and a working E-E-A-T checker prototype; open dashboards and the first dataset are fellowship-year deliverables (see Status and `docs/ROADMAP.md`). Its two verification stages are — **Site E-E-A-T** and **Author E-E-A-T** (real author, public study/work track record) — combined into a published **Veracity Weight**, a separate **Forgery Risk** pattern score, and a separate **External Reputation** degree (regional review-platform sentiment — Reclame Aqui in Brazil, BBB/Yelp in North America, Trusted Shops in DACH, Trustpilot/Google globally, TripAdvisor/G2/Glassdoor by sector — never mixed into factual veracity, and absence from a platform, or a platform not operating in the entity's country, is never a penalty), so repetition of a false claim stops looking like consensus.
 
 **Try the checker (paste text or a URL; pasted text never leaves your browser):**
 https://camillodantas.github.io/open-citation-share/
@@ -45,7 +45,7 @@ Sample output (strong example): Site E-E-A-T 75.0/100, Author E-E-A-T 82.5/100, 
 | `docs/RISKS.md` | Risks, ethics, anti-manipulation |
 | `data/schema.json` | Machine-readable citation record schema |
 | `docs/SCALE.md` | Scale axes, governance, adoption ladder |
-| `docs/API.md` · `tools/api_server.py` | Public API: evidence-in, score-out, versioned, free tier |
+| `docs/API.md` · `tools/api_server.py` | Local API prototype: evidence-in, score-out, versioned; hosted free tier is planned, not live yet |
 | `docs/COMMUNITY-LEARNING.md` | Auditable recalibration from community labels, cost shape |
 | `docs/MARKET.md` | Landscape: brand trackers, RSL licensing, research — and our gap |
 | `docs/JUDGE-REVIEW.md` | Judge-lens review: gaps fixed, honest risks, out of scope |
@@ -54,7 +54,7 @@ Sample output (strong example): Site E-E-A-T 75.0/100, Author E-E-A-T 82.5/100, 
 | `docs/AUDIT-FUZZ.md` · `docs/AUDIT-REAL-100.md` · `docs/AUDIT-LOOP.md` · `docs/AUDIT-LENSES.md` | Fuzz, realistic-case, unbounded-loop and multi-lens audits |
 | `docs/CALIBRATION-SIMULATED.md` · `tools/simulated_calibration.py` | Simulated calibration rehearsal, labeled as simulation |
 | `examples/` | Sample records and a worked mini-report |
-| `tests/` | 99 unit tests: `python3 -m unittest discover -s tests` |
+| `tests/` | 107 unit tests: `python3 -m unittest discover -s tests` |
 
 ## Evidence so far
 
@@ -65,13 +65,13 @@ Sample output (strong example): Site E-E-A-T 75.0/100, Author E-E-A-T 82.5/100, 
 
 1. **Open by default.** Code, data, methodology and guides are public and replicable in any language community without a vendor contract.
 2. **Independent.** This work does not use employer or client data.
-3. **Evidence, not claims.** Every number ships with query set, sample size, date and confidence interval.
+3. **Evidence, not claims.** Published citation measurements ship with query set, sample size, date and confidence interval; checker scores ship with confidence and an evidence checklist.
 4. **No manipulation.** We measure citation; we never fabricate consensus, seed false claims, or sell visibility.
-5. **Portuguese and English first**, designed for global replication.
+5. **Portuguese and English first** by design, for global replication. The current checker and documentation are in English (the checker also reads Portuguese page signals); Portuguese guides are a fellowship-year deliverable.
 
 ## Status
 
-Working prototype / public benchmark — **not yet a hosted service, and calibration is simulated until real labeled samples exist** (see `docs/CALIBRATION-SIMULATED.md`). Scores measure verifiability, never truth, ranking or citation guarantees. Fellowship-year plan: platform v1, first open dataset, pilot publishers in Brazil/Latin America, dashboards, editorial guides, licensing evidence toolkit, attribution standard v1.0. See `docs/ROADMAP.md`.
+Working prototype / public benchmark — **the browser checker is hosted on GitHub Pages; the citation-measurement platform, hosted API and first open dataset are not live yet, and calibration is simulated until real labeled samples exist** (see `docs/CALIBRATION-SIMULATED.md`). Scores measure verifiability, never truth, ranking or citation guarantees. Fellowship-year plan: platform v1, first open dataset, pilot publishers in Brazil/Latin America, dashboards, editorial guides, licensing evidence toolkit, attribution standard v1.0. See `docs/ROADMAP.md`.
 
 ## Documentation
 

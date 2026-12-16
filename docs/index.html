@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Open Citation Share — E-E-A-T Checker</title>
-<meta name="description" content="Paste a news article or URL and see its site + author verifiability score. Runs entirely in your browser; nothing is uploaded.">
+<meta name="description" content="Paste a news article or URL and see its site + author verifiability score. Pasted text stays in your browser; a pasted URL is fetched through a public reader proxy.">
 <style>
 body{font-family:system-ui,sans-serif;max-width:860px;margin:2rem auto;padding:0 1rem;line-height:1.5;color:#111}
 textarea,input{width:100%;box-sizing:border-box;padding:.7rem;font-size:1rem}
@@ -26,10 +26,13 @@ ranking, or citation guarantees.</p>
 <section class="card"><h2>What this tool is for</h2>
 <p>AI answers cite sources, but the publisher behind a source cannot see who was credited,
 how often, or how verifiable that source is. Repeated false claims can be cited as if true.
-Open Citation Share measures, in public, <strong>who AI answers credit</strong> and adds a
-second verification: is there a real, verifiable site and author behind the claim?</p>
+The full Open Citation Share project will measure, in public, <strong>who AI answers credit</strong>
+(open dashboards and dataset are fellowship-year deliverables, not live yet). This checker is the
+second verification layer available today: is there a real, verifiable site and author behind the claim?
+It does not by itself count AI citations. The separate External Reputation degree in the Python tool
+is not shown in this browser checker.</p>
 <ul>
-<li><strong>Publishers</strong> prove the value of their work and negotiate licensing.</li>
+<li><strong>Publishers</strong> build verifiability evidence toward proving value and negotiating licensing.</li>
 <li><strong>Readers and researchers</strong> audit whether a cited claim can be traced to a real author.</li>
 <li><strong>AI builders</strong> get an open, inspectable signal instead of a black box.</li>
 </ul>
