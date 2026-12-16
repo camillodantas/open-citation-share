@@ -1,0 +1,50 @@
+{
+  "author": {
+    "credentials_corroborated": {
+      "evidence": "public profile with study/work history + institutional page",
+      "level": "corroborated"
+    },
+    "external_recognition": "declared",
+    "identity_verifiable": "corroborated",
+    "publication_history": "declared",
+    "topical_experience_match": "corroborated",
+    "transparency": "declared"
+  },
+  "claim_topic": "health information",
+  "entity": "example-magazine.example",
+  "forgery": {
+    "anonymous_cluster": 0.0,
+    "contradiction_primary": 0.0,
+    "identical_claim_text": 0.0,
+    "low_authority_network": 0.1,
+    "new_domain_cluster": 0.0,
+    "no_primary_source": 0.0,
+    "repetition_cluster": 0.1,
+    "temporal_burst": 0.0
+  },
+  "site": {
+    "authorship_system": "corroborated",
+    "editorial_policy_corrections": "declared",
+    "external_corroboration": "declared",
+    "identity_transparency": {
+      "evidence": "legal entity + ownership page",
+      "level": "corroborated"
+    },
+    "primary_sources": "corroborated",
+    "security_compliance_ux": "declared",
+    "topical_consistency_history": "declared"
+  },
+  "reputation": {
+    "google_business_profile": {
+      "rating": 4.6,
+      "scale": 5,
+      "evidence": "public profile, high volume"
+    },
+    "reclame_aqui": {
+      "rating": 8.2,
+      "scale": 10,
+      "evidence": "public company page"
+    },
+    "review_platforms": "unknown"
+  }
+}
