@@ -1,0 +1,40 @@
+{
+  "author": {
+    "credentials_corroborated": "absent",
+    "external_recognition": "absent",
+    "identity_verifiable": "absent",
+    "publication_history": "absent",
+    "topical_experience_match": "absent",
+    "transparency": "absent"
+  },
+  "claim_topic": "invented product",
+  "entity": "anonymous-repeat-blog.example",
+  "forgery": {
+    "anonymous_cluster": 1.0,
+    "contradiction_primary": 0.5,
+    "identical_claim_text": 0.9,
+    "low_authority_network": 1.0,
+    "new_domain_cluster": 0.8,
+    "no_primary_source": 1.0,
+    "repetition_cluster": 1.0,
+    "temporal_burst": 1.0
+  },
+  "site": {
+    "authorship_system": "absent",
+    "editorial_policy_corrections": "absent",
+    "external_corroboration": "absent",
+    "identity_transparency": "absent",
+    "primary_sources": "absent",
+    "security_compliance_ux": "declared",
+    "topical_consistency_history": "absent"
+  },
+  "reputation": {
+    "google_business_profile": {
+      "status": "not_present"
+    },
+    "reclame_aqui": {
+      "status": "not_present"
+    },
+    "review_platforms": "unknown"
+  }
+}
