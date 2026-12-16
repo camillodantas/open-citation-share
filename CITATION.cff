@@ -9,5 +9,6 @@ authors:
 license: MIT
 version: "0.1.0"
 date-released: "2026-12-16"
-url: "https://camillodantas.com"
+url: "https://github.com/camillodantas/open-citation-share"
+repository-code: "https://github.com/camillodantas/open-citation-share"
 abstract: "Open measurement layer for AI-answer citations: fixed query panels, repeat sampling, open datasets, two-stage site+author E-E-A-T verification, Veracity Weight and Forgery Risk. Measures verifiability, not truth, ranking or citation guarantees."

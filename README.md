@@ -15,6 +15,20 @@ https://camillodantas.github.io/open-citation-share/
 - Seo et al.'s CITETRACE preprint (2026; 761,495 evaluable citation pairs) found 30.6% of citations distort their sources and 27.1% originate from domain-inappropriate sources. Primary source: [*Verified Misguidance: Measuring Structural Citation Failures in Search-Augmented LLMs*, arXiv:2605.28565](https://arxiv.org/abs/2605.28565v1).
 - Small and independent publishers — starting in Brazil and Latin America — have no public way to prove how often AI answers use their work, or how rarely they are credited.
 
+## Try the prototype
+
+Python 3.9+, zero dependencies, no network.
+
+```bash
+python3 tools/eeat_checker.py --evidence examples/eeat-evidence.example.json --format text
+python3 tools/eeat_checker.py --evidence examples/forged-cluster.example.json --format text
+python3 tools/eeat_checker.py --citations examples/citations.example.json
+python3 -m unittest discover -s tests
+python3 tools/api_server.py --port 8765  # optional: local API prototype
+```
+
+Sample output (strong example): Site E-E-A-T 75.0/100, Author E-E-A-T 82.5/100, Veracity Weight 78.7/100, Forgery Risk low, External Reputation 87.3/100 excellent (separate degree) — plus a prioritized "what to fix first" list. Partial evidence also publishes a Veracity Weight range (unknowns resolving absent vs corroborated), and citation share ships with a Wilson 95% interval. The forged-cluster example scores Veracity Weight 0.0 with Forgery Risk high (95/100): repetition without verifiable authorship earns no weight.
+
 ## What this repository contains
 
 | Path | Contents |
@@ -44,7 +58,7 @@ https://camillodantas.github.io/open-citation-share/
 
 ## Evidence so far
 
-- Public benchmark (Dec 2026): 6.1 million impressions, 22.6 thousand clicks; AI Overview CTR 1.00% vs 7.34% organic, open data — https://benchmark.camillodantas.com.br/en/
+- Public benchmark (Dec 2026): 6.1 million impressions, 61.0 thousand clicks; AI Overview CTR 1.00% vs 7.34% organic, open data — https://benchmark.camillodantas.com.br/en/
 - Method in daily use with 50+ publishers; author of *SEO para Inteligências Artificiais* (2025); 3,000+ students, 300+ courses; 1,000+ WordPress plugins over 25+ years in web and technical SEO.
 
 ## Principles
@@ -58,34 +72,6 @@ https://camillodantas.github.io/open-citation-share/
 ## Status
 
 Working prototype / public benchmark — **not yet a hosted service, and calibration is simulated until real labeled samples exist** (see `docs/CALIBRATION-SIMULATED.md`). Scores measure verifiability, never truth, ranking or citation guarantees. Fellowship-year plan: platform v1, first open dataset, pilot publishers in Brazil/Latin America, dashboards, editorial guides, licensing evidence toolkit, attribution standard v1.0. See `docs/ROADMAP.md`.
-
-## References
-
-1. Liu, Q., Hong, G., Zhang, X., Chen, P., Li, Y. & Yang, M. (Fudan University, 2026). *From Public Posts to AI-Search Citations: Measuring the Fragility of AI Search.* arXiv:2610.11932. https://arxiv.org/abs/2610.11932
-2. Seo, Y., Jeong, W., Kim, E., Jang, H. & Lee, D. (2026). *Verified Misguidance: Measuring Structural Citation Failures in Search-Augmented LLMs* (CITETRACE). arXiv:2605.28565. https://arxiv.org/abs/2605.28565v1
-3. Dantas, C. (2026). *AI CTR vs. organic CTR benchmark.* https://benchmark.camillodantas.com.br/en/
-
-## License
-
-Code: MIT. Datasets and documentation: CC BY 4.0. See `LICENSE`.
-
-## Author
-
-Camillo Dantas — CEO, Success Makers; SEO-for-AI specialist and author, São Paulo, Brazil. https://camillodantas.com
-
-## Try the prototype
-
-Python 3.9+, zero dependencies, no network.
-
-```bash
-python3 tools/eeat_checker.py --evidence examples/eeat-evidence.example.json --format text
-python3 tools/eeat_checker.py --evidence examples/forged-cluster.example.json --format text
-python3 tools/eeat_checker.py --citations examples/citations.example.json
-python3 -m unittest discover -s tests
-python3 tools/api_server.py --port 8765  # optional: local API prototype
-```
-
-Sample output (strong example): Site E-E-A-T 75.0/100, Author E-E-A-T 82.5/100, Veracity Weight 78.7/100, Forgery Risk low, External Reputation 87.3/100 excellent (separate degree) — plus a prioritized "what to fix first" list. Partial evidence also publishes a Veracity Weight range (unknowns resolving absent vs corroborated), and citation share ships with a Wilson 95% interval. The forged-cluster example scores Veracity Weight 0.0 with Forgery Risk high (95/100): repetition without verifiable authorship earns no weight.
 
 ## Documentation
 
@@ -105,6 +91,12 @@ smoke tests on Python 3.9, 3.11, 3.12 and 3.13. Zero runtime dependencies;
 the checker and API prototype make no network calls and never fetch
 submitted URLs.
 
+## References
+
+1. Liu, Q., Hong, G., Zhang, X., Chen, P., Li, Y. & Yang, M. (Fudan University, 2026). *From Public Posts to AI-Search Citations: Measuring the Fragility of AI Search.* arXiv:2610.11932. https://arxiv.org/abs/2610.11932
+2. Seo, Y., Jeong, W., Kim, E., Jang, H. & Lee, D. (2026). *Verified Misguidance: Measuring Structural Citation Failures in Search-Augmented LLMs* (CITETRACE). arXiv:2605.28565. https://arxiv.org/abs/2605.28565v1
+3. Dantas, C. (2026). *AI CTR vs. organic CTR benchmark.* https://benchmark.camillodantas.com.br/en/
+
 ## Contributing and support
 
 - [CONTRIBUTING.md](CONTRIBUTING.md) — ground rules and development setup
@@ -120,3 +112,11 @@ If you use this tool or dataset, please cite it using
 
 > Dantas, C. (2026). *Open Citation Share: who AI answers credit, measured
 > publicly* (v0.1.0). https://camillodantas.com
+## License
+
+Code: [MIT](LICENSE). Datasets and documentation: [CC BY 4.0](LICENSE-DATA.md).
+
+## Author
+
+Camillo Dantas — CEO, Success Makers; SEO-for-AI specialist and author, São Paulo, Brazil. https://camillodantas.com
+

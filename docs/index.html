@@ -13,11 +13,12 @@ Veracity Weight = √(site × author). Forgery Risk is a separate pattern
 indicator for audit, never an accusation. Unknown evidence is excluded and
 lowers confidence; it never penalizes a score. This measures
 <em>verifiability</em>, not truth, ranking, or citation guarantees.</p>
-<textarea id="ev" aria-label="Evidence JSON"></textarea>
+<p><label for="ev"><strong>Evidence JSON</strong></label></p>
+<textarea id="ev"></textarea>
 <p><button id="run">Assess evidence</button>
 <button id="example">Load strong example</button>
 <button id="forged">Load forged-cluster example</button></p>
-<pre id="out">Result will appear here.</pre>
+<pre id="out" aria-live="polite">Result will appear here.</pre>
 <p class="note">Method: <a href="https://github.com/camillodantas/open-citation-share">github.com/camillodantas/open-citation-share</a>
 · weights eeat-weights/v1 · by Camillo Dantas</p>
 <script>
@@ -49,5 +50,5 @@ const ev=document.getElementById("ev"),out=document.getElementById("out");
 ev.value=JSON.stringify(strong,null,2);
 document.getElementById("example").onclick=()=>ev.value=JSON.stringify(strong,null,2);
 document.getElementById("forged").onclick=()=>ev.value=JSON.stringify(forged,null,2);
-document.getElementById("run").onclick=()=>{try{out.textContent=JSON.stringify(assess(JSON.parse(ev.value)),null,2)}catch(err){out.textContent="Invalid JSON: "+err.message}};
+document.getElementById("run").onclick=()=>{try{const e=JSON.parse(ev.value);if(!e||typeof e!=="object"||Array.isArray(e))throw new Error("evidence must be a JSON object");out.textContent=JSON.stringify(assess(e),null,2)}catch(err){out.textContent="Could not assess: "+err.message}};
 </script></body></html>

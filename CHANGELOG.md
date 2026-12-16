@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased (Dec 2026, pre-publication)
+## 0.1.0 — 2026-12-16
 - Two-stage site+author E-E-A-T checker (`eeat-weights/v1`): Veracity Weight
   + range, risk-adjusted weight, Forgery Risk, regional External Reputation
   (absence never penalizes), Wilson intervals, what-to-fix list.
