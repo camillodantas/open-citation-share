@@ -21,6 +21,16 @@ class CheckerPage(unittest.TestCase):
         self.assertIn('<html lang="en">',PAGE)
     def test_advanced_json_kept(self):
         self.assertIn('Evidence JSON',PAGE); self.assertIn('eeat-weights/v1',PAGE)
+    def test_best_extraction_wins(self):
+        # A short JS shell must not beat a fuller reader extraction (queca case:
+        # 122 chars / 25% confidence). All routes are scored, best one wins.
+        for s in ['extractionScore','best.score','characters extracted']:
+            self.assertIn(s,PAGE)
+    def test_author_box_and_pt_signals(self):
+        # Author box "Name: Pedro Cavalcanti", PT date/about/credential signals
+        for s in ['Name|Nome','sobre o chef','responsável pelas receitas',
+                  'dezembro','dicas|receitas']:
+            self.assertIn(s,PAGE)
     def test_rich_panel(self):
         for x in ['What this tool is for','How to read your result','Evidence checklist','Publishers']:
             self.assertIn(x,PAGE)
