@@ -7,9 +7,16 @@ class CheckerPage(unittest.TestCase):
     def test_visual_output(self):
         for s in ['Site E-E-A-T','Author E-E-A-T','Veracity Weight','Forgery Risk','Confidence','Unknown']:
             self.assertIn(s,PAGE)
-    def test_honest_unknown_no_fetch(self):
-        self.assertIn('not fetched',PAGE); self.assertIn('never',PAGE)
-        self.assertNotIn('fetch(',PAGE); self.assertNotIn('localStorage',PAGE)
+    def test_honest_unknown_and_url_fetch(self):
+        self.assertIn('never',PAGE)
+        self.assertNotIn('localStorage',PAGE)
+        # URL is really fetched: direct, then free reader proxies, with fallback
+        for s in ['fetchPage','https://r.jina.ai/','api.allorigins.win',
+                  'Could not fetch that URL automatically','paste the article']:
+            self.assertIn(s,PAGE)
+        # privacy is explicit: pasted text local, URL seen by proxy
+        self.assertIn('Pasted text never leaves your browser',PAGE)
+        self.assertIn('proxy sees the URL',PAGE)
     def test_english(self):
         self.assertIn('<html lang="en">',PAGE)
     def test_advanced_json_kept(self):

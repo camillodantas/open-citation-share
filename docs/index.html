@@ -14,10 +14,13 @@ textarea{min-height:180px}button{padding:.6rem 1.2rem;font-size:1rem;cursor:poin
 <h1>Open Citation Share — E-E-A-T Checker</h1>
 <p><strong>Paste a news article</strong> (headline + text) or its URL. You get a visual
 verifiability score: Site E-E-A-T, Author E-E-A-T, Veracity Weight, Forgery Risk and confidence.</p>
-<p class="note"><strong>Everything runs in your browser — nothing is uploaded or stored.</strong>
-A URL alone is <em>not fetched</em> (browsers block reading other sites), so paste the article
-text for a real reading. Unknown evidence is excluded and lowers confidence; it never
-penalizes a score. This measures <em>verifiability</em>, not truth, ranking, or citation guarantees.</p>
+<p class="note"><strong>Pasted text never leaves your browser.</strong>
+If you paste a <strong>URL</strong>, the page is fetched for you through a free public reader
+proxy (r.jina.ai, falling back to AllOrigins) because browsers block reading other sites
+directly — so that proxy sees the URL you check; nothing is stored by this tool.
+If fetching fails, paste the article text instead. Unknown evidence is excluded and lowers
+confidence; it never penalizes a score. This measures <em>verifiability</em>, not truth,
+ranking, or citation guarantees.</p>
 
 
 <section class="card"><h2>What this tool is for</h2>
@@ -86,21 +89,28 @@ const forged={entity:"forged-cluster.example",
  forgery:{repetition_cluster:1,identical_claim_text:1,temporal_burst:1,low_authority_network:1,no_primary_source:1,anonymous_cluster:1,new_domain_cluster:.5,contradiction_primary:0}};
 
 // ---- Human layer: article text -> declared evidence (transparent heuristics) ----
-function evidenceFromText(raw){
+function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function evidenceFromText(raw,meta){
+ meta=meta||{};
  const t=(raw||"").trim(), low=t.toLowerCase(), signals=[];
  const isUrl=/^https?:\/\/\S+$/i.test(t);
- let domain=null; if(isUrl){try{domain=new URL(t).hostname}catch(e){}}
- const has=(re,label)=>{const m=re.test(t); if(m)signals.push(label); return m};
- const byline=has(/(^|\n)\s*(by|por)\s+[A-Z][\wÀ-ÿ'’.-]+(\s+[A-Z][\wÀ-ÿ'’.-]+){1,3}/im,"Named byline found");
- const date=has(/\b(20\d\d[-\/]\d{1,2}[-\/]\d{1,2}|\d{1,2}[\/\-]\d{1,2}[\/\-]20\d\d|(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\s+\d{1,2},?\s+20\d\d)\b/i,"Publication date found");
+ let domain=meta.domain||null; if(isUrl){try{domain=new URL(t).hostname}catch(e){}}
+ const has=(re,label)=>{const m=re.test(t); if(m&&!signals.includes(label))signals.push(label); return m};
+ const byline=has(/(^|\n)\s*(by|por)\s+[A-Z][\wÀ-ÿ'’.-]+(\s+[A-Z][\wÀ-ÿ'’.-]+){1,3}/im,"Named byline found")||!!meta.author;
+ if(meta.author&&!signals.includes("Named byline found"))signals.push("Named byline found");
+ const date=has(/\b(20\d\d[-\/]\d{1,2}[-\/]\d{1,2}|\d{1,2}[\/\-]\d{1,2}[\/\-]20\d\d|(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\s+\d{1,2},?\s+20\d\d|\d{1,2}\s+de\s+(janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\s+de\s+20\d\d)\b/i,"Publication date found")||!!meta.date;
+ if(meta.date&&!signals.includes("Publication date found"))signals.push("Publication date found");
  const links=(t.match(/https?:\/\/[^\s)]+/g)||[]).length;
  if(links)signals.push(links+" source link(s) in text");
  const quotes=has(/[“"][^”"]{20,}[”"]/,"Direct quote found");
  const study=has(/\b(study|research|university|journal|according to|data from|estudo|pesquisa|universidade|segundo)\b/i,"Source attribution language");
- const corrections=has(/\b(correction|corrections policy|editorial policy|correção|política editorial)\b/i,"Corrections/editorial policy mentioned");
- const about=has(/\b(about us|our team|editorial team|sobre nós|nossa equipe)\b/i,"About/team mentioned");
- const creds=has(/\b(phd|m\.d\.|professor|researcher|journalist|specialist|doutor|professor|pesquisador|jornalista|especialista)\b/i,"Author credential mentioned");
- const social=has(/linkedin\.com|orcid\.org|lattes/i,"Verifiable profile link (LinkedIn/ORCID/Lattes)");
+ const corrections=has(/\b(correction|corrections policy|editorial policy|correção|política editorial)\b/i,"Corrections/editorial policy mentioned")||!!meta.correctionsLink;
+ if(meta.correctionsLink&&!signals.includes("Corrections/editorial policy mentioned"))signals.push("Corrections/editorial policy mentioned");
+ const about=has(/\b(about us|our team|editorial team|sobre nós|nossa equipe|quem somos)\b/i,"About/team mentioned")||!!meta.aboutLink;
+ if(meta.aboutLink&&!signals.includes("About/team mentioned"))signals.push("About/team mentioned");
+ const creds=has(/\b(phd|m\.d\.|professor|researcher|journalist|specialist|chef|cook|author|doutor|pesquisador|jornalista|especialista|autor|cozinheiro)\b/i,"Author credential mentioned");
+ const social=has(/linkedin\.com|orcid\.org|lattes/i,"Verifiable profile link (LinkedIn/ORCID/Lattes)")||!!meta.socialLink;
+ if(meta.socialLink&&!signals.includes("Verifiable profile link (LinkedIn/ORCID/Lattes)"))signals.push("Verifiable profile link (LinkedIn/ORCID/Lattes)");
  const anon=/\b(anonymous|staff reports?|redação|equipe)\b/i.test(t)&&!byline;
  if(anon)signals.push("Anonymous/staff attribution only");
  const words=t.split(/\s+/).filter(Boolean).length;
@@ -109,14 +119,15 @@ function evidenceFromText(raw){
  if(!isUrl&&words>=40){
   site.identity_transparency=about?D:undefined;
   site.editorial_policy_corrections=corrections?D:undefined;
-  site.primary_sources=(links>=2||study)?D:(links===1?D:A);
+  site.primary_sources=(links>=1||study)?D:undefined;
   site.authorship_system=byline?D:(anon?A:undefined);
+  if(meta.https)site.security_compliance_ux=D;
   author.identity_verifiable=byline?D:(anon?A:undefined);
   author.credentials_corroborated=social?D:(creds?D:undefined);
   author.transparency=date?D:undefined;
   author.publication_history=date?D:undefined;
   author.topical_experience_match=creds?D:undefined;
-  forgery.no_primary_source=(links===0&&!study)?1:0;
+  forgery.no_primary_source=(links===0&&!study)?(anon?1:undefined):0;
   forgery.anonymous_cluster=anon?1:0;
  }
  return{evidence:{entity:domain||"pasted article",site,author,forgery},signals,isUrl,domain,words};
@@ -125,19 +136,105 @@ function bar(label,value,cls){
  if(value===null||value===undefined)return `<div class="card"><strong>${label}</strong><div class="big">Unknown</div><p class="note">Not enough evidence in what you pasted — unknown never penalizes.</p></div>`;
  return `<div class="card"><strong>${label}</strong><div class="big">${value}<small>/100</small></div><div class="bar"><div class="fill ${cls||""}" style="width:${Math.max(0,Math.min(100,value))}%"></div></div></div>`;
 }
-function render(raw){
- const {evidence,signals,isUrl,domain,words}=evidenceFromText(raw);
- const r=assess(evidence), box=document.getElementById("result");
- if(isUrl){box.innerHTML=`<div class="card"><strong>URL received: ${domain||"unknown domain"}</strong>
- <p>A URL alone cannot be read from your browser, so no score is invented from it.
- Paste the article headline + text above and check again for Site, Author, Weight, Risk and confidence.</p></div>`;return}
+// ---- URL fetching: direct, then free reader proxies (CORS) ----
+async function fetchWithTimeout(url,ms){
+ const c=new AbortController(),timer=setTimeout(()=>c.abort(),ms||15000);
+ try{const r=await fetch(url,{signal:c.signal,redirect:"follow"});
+  if(!r.ok)throw new Error("HTTP "+r.status);
+  const text=await r.text();
+  if(!text||text.trim().length<200)throw new Error("empty response");
+  return text;
+ }finally{clearTimeout(timer)}
+}
+async function fetchPage(url){
+ const routes=[
+  ["direct",url],
+  ["r.jina.ai reader","https://r.jina.ai/"+url],
+  ["AllOrigins proxy","https://api.allorigins.win/raw?url="+encodeURIComponent(url)]
+ ];
+ const errors=[];
+ for(const[name,route]of routes){
+  try{return{text:await fetchWithTimeout(route,15000),via:name}}
+  catch(e){errors.push(name+": "+(e&&e.message?e.message:e))}
+ }
+ throw new Error(errors.join(" · "));
+}
+function parseFetched(text,url){
+ const meta={domain:new URL(url).hostname,https:url.startsWith("https://")};
+ let title="",author="",date="",body="",hrefs=[];
+ if(/^\s*(<!doctype|<html)/i.test(text)){
+  const doc=new DOMParser().parseFromString(text,"text/html");
+  title=(doc.querySelector("title")||{}).textContent||"";
+  const m=s=>{const el=doc.querySelector(s);return el?(el.getAttribute("content")||el.getAttribute("datetime")||""):""};
+  author=m('meta[name="author"]')||m('meta[property="article:author"]');
+  date=m('meta[property="article:published_time"]')||m("time[datetime]");
+  doc.querySelectorAll('script[type="application/ld+json"]').forEach(s=>{
+   try{const walk=o=>{if(!o||typeof o!=="object")return;
+     if(!author&&o.author){const a=Array.isArray(o.author)?o.author[0]:o.author;
+      author=typeof a==="string"?a:(a&&a.name)||""}
+     if(!date&&o.datePublished)date=String(o.datePublished);
+     Object.values(o).forEach(walk)};walk(JSON.parse(s.textContent))}catch(e){}
+  });
+  hrefs=[...doc.querySelectorAll("a[href]")].map(a=>a.getAttribute("href")||"");
+  doc.querySelectorAll("script,style,nav,footer,header,aside,form").forEach(el=>el.remove());
+  body=(doc.body?doc.body.innerText||doc.body.textContent:"")||"";
+ }else{
+  const t=text.match(/^Title:\s*(.+)$/m); if(t)title=t[1].trim();
+  const p=text.match(/^Published Time:\s*(.+)$/m); if(p)date=p[1].trim();
+  const a=text.match(/(?:^|\n)(?:By|Por)\s+([A-Z][\wÀ-ÿ'’.-]+(?:\s+[A-Z][\wÀ-ÿ'’.-]+){1,3})/)
+   ||text.match(/(?:^|\n)([A-Z][\wÀ-ÿ'’.-]+(?:\s+[A-Z][\wÀ-ÿ'’.-]+){1,3}),\s+(?:CEO|chef|autor|author|jornalista|journalist|professor|pesquisador|researcher)\b/);
+  if(a)author=a[1].trim();
+  hrefs=[...text.matchAll(/\]\((https?:\/\/[^)\s]+)\)/g)].map(x=>x[1]);
+  body=text.replace(/^(Title|URL Source|Published Time):.*$/gm,"")
+   .replace(/^Markdown Content:\s*$/m,"")
+   .replace(/!?\[[^\]]*\]\([^)]+\)/g,m=>{const t=m.match(/\[([^\]]*)\]/);return t?t[1]:""});
+ }
+ const abs=hrefs.map(h=>{try{return new URL(h,url).href}catch(e){return ""}}).filter(Boolean);
+ meta.aboutLink=abs.some(h=>/\/(about|sobre|quem-somos|equipe|team|author|autor)(\/|$|\?)/i.test(h));
+ meta.correctionsLink=abs.some(h=>/(correction|correcao|correção|editorial)/i.test(h));
+ meta.socialLink=abs.some(h=>/linkedin\.com|orcid\.org|lattes/i.test(h));
+ const external=[...new Set(abs.filter(h=>{try{return new URL(h).hostname!==meta.domain}catch(e){return false}}))].slice(0,20);
+ if(author)meta.author=author;
+ if(date)meta.date=date;
+ const composed=[title,author?("By "+author):"",date,body.trim(),
+  external.length?("Source links:\n"+external.join("\n")):""].filter(Boolean).join("\n");
+ return{composed,meta,title:title.trim()};
+}
+async function render(rawInput){
+ const box=document.getElementById("result");
+ let raw=(rawInput||"").trim(),meta=null,banner="";
+ const urlMatch=raw.match(/^(?:https?:\/\/|www\.)\S+$/i);
+ if(urlMatch){
+  const url=/^www\./i.test(raw)?"https://"+raw:raw;
+  let parsed; try{parsed=new URL(url)}catch(e){parsed=null}
+  if(!parsed||!/^https?:$/.test(parsed.protocol)||parsed.username||parsed.password){
+   box.innerHTML=`<div class="card"><strong>That does not look like a public http(s) URL.</strong>
+   <p>Paste a full URL (starting with https://) or the article headline + text.</p></div>`;return}
+  box.innerHTML=`<div class="card"><strong>Fetching ${esc(parsed.hostname)}…</strong>
+  <p class="note">Trying direct access, then free reader proxies. This can take a few seconds.</p></div>`;
+  try{
+   const{text,via}=await fetchPage(url);
+   const got=parseFetched(text,url);
+   raw=got.composed;meta=got.meta;
+   banner=`<div class="card"><strong>Fetched:</strong> ${esc(got.title||url)}<br>
+   <span class="note">${esc(url)} · via ${esc(via)} · scored from the fetched page text and metadata below.</span></div>`;
+  }catch(e){
+   box.innerHTML=`<div class="card"><strong>Could not fetch that URL automatically.</strong>
+   <p>${esc(e.message)}</p>
+   <p>Some sites block reader proxies. Open the page, copy the headline + article text
+   (including byline and date), paste it above and check again — pasted text never leaves your browser.</p></div>`;return}
+ }
+ const {evidence,signals,words}=evidenceFromText(raw,meta);
+ const r=assess(evidence);
  if(words<40){box.innerHTML=`<div class="card"><strong>Too little text to assess honestly.</strong>
  <p>Paste the headline plus at least a few paragraphs (byline, date and sources included when present).</p></div>`;return}
  const conf=Math.round(Math.min(r.site_eeat.confidence,r.author_eeat.confidence)*100);
- box.innerHTML=`<h2>Result ${r.provisional?"(provisional — low confidence)":""}</h2>
+ const provWeight=(r.veracity_weight===null&&r.site_eeat.score!==null&&r.author_eeat.score!==null)
+  ?+Math.sqrt(r.site_eeat.score*r.author_eeat.score).toFixed(1):null;
+ box.innerHTML=banner+`<h2>Result ${r.provisional?"(provisional — low confidence)":""}</h2>
  ${bar("Site E-E-A-T",r.site_eeat.score)}
  ${bar("Author E-E-A-T",r.author_eeat.score)}
- ${bar("Veracity Weight = √(site × author)",r.veracity_weight)}
+ ${bar(provWeight!==null?"Veracity Weight = √(site × author) — provisional, not publishable yet":"Veracity Weight = √(site × author)",r.veracity_weight!==null?r.veracity_weight:provWeight)}
  ${bar("Forgery Risk (pattern indicator, never an accusation)",r.forgery_risk,"risk")}
  <div class="card"><strong>Confidence</strong><div class="big">${conf}%</div>
  <h3>Evidence checklist</h3><ul>${["Named byline found","Publication date found","Direct quote found","Source attribution language","Corrections/editorial policy mentioned","About/team mentioned","Author credential mentioned"].map(x=>`<li>${signals.includes(x)?"✓":"○ unknown —"} ${x}</li>`).join("")}</ul>
