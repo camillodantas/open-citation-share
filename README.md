@@ -6,7 +6,7 @@ An open measurement layer that shows which sources AI answers cite — so small 
 
 > AI answers mediate discovery, yet cited sources cannot see how often they are credited, compared with whom, or what that credit is worth. Citability today is weak and manipulable: when many sites repeat false information, AI systems can believe and cite it. Open Citation Share publishes the missing evidence: open dashboards, datasets and methodology, plus two verification stages — **Site E-E-A-T** and **Author E-E-A-T** (real author, public study/work track record) — combined into a published **Veracity Weight**, a separate **Forgery Risk** pattern score, and a separate **External Reputation** degree (regional review-platform sentiment — Reclame Aqui in Brazil, BBB/Yelp in North America, Trusted Shops in DACH, Trustpilot/Google globally, TripAdvisor/G2/Glassdoor by sector — never mixed into factual veracity, and absence from a platform, or a platform not operating in the entity's country, is never a penalty), so repetition of a false claim stops looking like consensus.
 
-**Try the checker (runs in your browser, nothing uploaded):**
+**Try the checker (paste text or a URL; pasted text never leaves your browser):**
 https://camillodantas.github.io/open-citation-share/
 
 ## Why this exists
@@ -83,13 +83,15 @@ learning, metrics, risks, roadmap, scale, market and audit records.
 
 ```bash
 python3 -m compileall -q tools tests
-python3 -m unittest discover -s tests -v   # 99 tests, Python 3.9+
+python3 -m unittest discover -s tests -v   # 107 tests, Python 3.9+
 ```
 
 CI (`.github/workflows/tests.yml`) runs compile, the full suite and example
 smoke tests on Python 3.9, 3.11, 3.12 and 3.13. Zero runtime dependencies;
-the checker and API prototype make no network calls and never fetch
-submitted URLs.
+the API prototype makes no network calls and never fetches submitted
+URLs. The browser checker fetches a pasted URL through a free public
+reader proxy (r.jina.ai, falling back to AllOrigins), so that proxy sees
+the URL checked; pasted text is scored locally and never sent anywhere.
 
 ## References
 
