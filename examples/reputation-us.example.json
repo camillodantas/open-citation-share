@@ -1,0 +1,38 @@
+{
+  "entity": "example-us-publisher.example",
+  "country": "US",
+  "claim_topic": "consumer health",
+  "site": {
+    "identity_transparency": "declared",
+    "editorial_policy_corrections": "declared",
+    "primary_sources": "declared",
+    "topical_consistency_history": "declared",
+    "authorship_system": "declared",
+    "security_compliance_ux": "declared",
+    "external_corroboration": "declared"
+  },
+  "author": {
+    "identity_verifiable": "declared",
+    "credentials_corroborated": "declared",
+    "topical_experience_match": "declared",
+    "publication_history": "declared",
+    "external_recognition": "declared",
+    "transparency": "declared"
+  },
+  "reputation": {
+    "country": "US",
+    "platforms": {
+      "bbb": {
+        "rating": 4,
+        "scale": 5,
+        "evidence": "public BBB profile"
+      },
+      "yelp": {
+        "rating": 4.5,
+        "scale": 5,
+        "evidence": "public Yelp page"
+      },
+      "trustpilot": "not_present"
+    }
+  }
+}
