@@ -2,26 +2,64 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Open Citation Share — E-E-A-T Checker</title>
-<meta name="description" content="Free open checker: two-stage site + author E-E-A-T verification and forgery-risk pattern score. Runs entirely in your browser; nothing is uploaded.">
-<style>body{font-family:system-ui,sans-serif;max-width:820px;margin:2rem auto;padding:0 1rem;line-height:1.5}textarea{width:100%;min-height:260px;font-family:monospace}button{padding:.6rem 1.2rem;font-size:1rem;cursor:pointer}pre{background:#111;color:#eee;padding:1rem;overflow:auto;border-radius:8px}.note{color:#555}</style>
-</head><body>
+<meta name="description" content="Paste a news article or URL and see its site + author verifiability score. Runs entirely in your browser; nothing is uploaded.">
+<style>
+body{font-family:system-ui,sans-serif;max-width:860px;margin:2rem auto;padding:0 1rem;line-height:1.5;color:#111}
+textarea,input{width:100%;box-sizing:border-box;padding:.7rem;font-size:1rem}
+textarea{min-height:180px}button{padding:.6rem 1.2rem;font-size:1rem;cursor:pointer;margin:.3rem .3rem .3rem 0}
+.note{color:#555}.bar{background:#e5e5e5;border-radius:6px;height:18px;overflow:hidden}
+.fill{height:100%;background:#2563eb}.risk{background:#dc2626}.card{border:1px solid #ddd;border-radius:10px;padding:1rem;margin:1rem 0}
+.big{font-size:2.2rem;font-weight:700}pre{background:#111;color:#eee;padding:1rem;overflow:auto;border-radius:8px}
+</style></head><body>
 <h1>Open Citation Share — E-E-A-T Checker</h1>
-<p>Who AI answers credit, measured publicly. Paste evidence JSON below and assess it.
-<strong>Everything runs in your browser — nothing is uploaded or stored.</strong></p>
-<p class="note">Two stages: Site E-E-A-T and Author E-E-A-T (0–100 each).
-Veracity Weight = √(site × author). Forgery Risk is a separate pattern
-indicator for audit, never an accusation. Unknown evidence is excluded and
-lowers confidence; it never penalizes a score. This measures
-<em>verifiability</em>, not truth, ranking, or citation guarantees.</p>
+<p><strong>Paste a news article</strong> (headline + text) or its URL. You get a visual
+verifiability score: Site E-E-A-T, Author E-E-A-T, Veracity Weight, Forgery Risk and confidence.</p>
+<p class="note"><strong>Everything runs in your browser — nothing is uploaded or stored.</strong>
+A URL alone is <em>not fetched</em> (browsers block reading other sites), so paste the article
+text for a real reading. Unknown evidence is excluded and lowers confidence; it never
+penalizes a score. This measures <em>verifiability</em>, not truth, ranking, or citation guarantees.</p>
+
+
+<section class="card"><h2>What this tool is for</h2>
+<p>AI answers cite sources, but the publisher behind a source cannot see who was credited,
+how often, or how verifiable that source is. Repeated false claims can be cited as if true.
+Open Citation Share measures, in public, <strong>who AI answers credit</strong> and adds a
+second verification: is there a real, verifiable site and author behind the claim?</p>
+<ul>
+<li><strong>Publishers</strong> prove the value of their work and negotiate licensing.</li>
+<li><strong>Readers and researchers</strong> audit whether a cited claim can be traced to a real author.</li>
+<li><strong>AI builders</strong> get an open, inspectable signal instead of a black box.</li>
+</ul>
+<h3>How to read your result</h3>
+<ul>
+<li><strong>Site E-E-A-T / Author E-E-A-T (0–100):</strong> verifiability of each stage.</li>
+<li><strong>Veracity Weight = √(site × author):</strong> a weak stage pulls the whole weight down.</li>
+<li><strong>Forgery Risk:</strong> pattern indicator for human audit — never an accusation.</li>
+<li><strong>Confidence:</strong> how much evidence was actually seen. Unknown is excluded, never penalized.</li>
+</ul>
+<p class="note">Reference points from the open examples: strong magazine Site 75 · Author 82.5 ·
+Weight 78.7 · Risk 3.5 — forged anonymous cluster Site 5 · Author 0 · Weight 0 · Risk 95.</p>
+</section>
+<label for="news"><strong>News article text or URL</strong></label>
+<textarea id="news" placeholder="Paste the headline and article text here — or just a URL"></textarea>
+<p><button id="check">Check this news</button>
+<button id="demoStrong">Try a strong example</button>
+<button id="demoWeak">Try a weak example</button></p>
+
+<section id="result" aria-live="polite"></section>
+
+<details><summary>Advanced: evidence JSON (researchers)</summary>
 <p><label for="ev"><strong>Evidence JSON</strong></label></p>
 <textarea id="ev"></textarea>
 <p><button id="run">Assess evidence</button>
 <button id="example">Load strong example</button>
 <button id="forged">Load forged-cluster example</button></p>
-<pre id="out" aria-live="polite">Result will appear here.</pre>
+<pre id="out">Result will appear here.</pre></details>
+
 <p class="note">Method: <a href="https://github.com/camillodantas/open-citation-share">github.com/camillodantas/open-citation-share</a>
 · weights eeat-weights/v1 · by Camillo Dantas</p>
 <script>
+
 const SITE={identity_transparency:15,editorial_policy_corrections:15,primary_sources:20,topical_consistency_history:10,authorship_system:15,security_compliance_ux:10,external_corroboration:15};
 const AUTHOR={identity_verifiable:20,credentials_corroborated:25,topical_experience_match:20,publication_history:15,external_recognition:10,transparency:10};
 const FORGERY={repetition_cluster:20,identical_claim_text:15,temporal_burst:15,low_authority_network:15,no_primary_source:15,anonymous_cluster:10,new_domain_cluster:5,contradiction_primary:5};
@@ -46,6 +84,72 @@ const forged={entity:"forged-cluster.example",
  site:{identity_transparency:"absent",editorial_policy_corrections:"absent",primary_sources:"absent",topical_consistency_history:"declared",authorship_system:"absent",security_compliance_ux:"absent",external_corroboration:"absent"},
  author:{identity_verifiable:"absent",credentials_corroborated:"absent",topical_experience_match:"absent",publication_history:"absent",external_recognition:"absent",transparency:"absent"},
  forgery:{repetition_cluster:1,identical_claim_text:1,temporal_burst:1,low_authority_network:1,no_primary_source:1,anonymous_cluster:1,new_domain_cluster:.5,contradiction_primary:0}};
+
+// ---- Human layer: article text -> declared evidence (transparent heuristics) ----
+function evidenceFromText(raw){
+ const t=(raw||"").trim(), low=t.toLowerCase(), signals=[];
+ const isUrl=/^https?:\/\/\S+$/i.test(t);
+ let domain=null; if(isUrl){try{domain=new URL(t).hostname}catch(e){}}
+ const has=(re,label)=>{const m=re.test(t); if(m)signals.push(label); return m};
+ const byline=has(/(^|\n)\s*(by|por)\s+[A-Z][\wÀ-ÿ'’.-]+(\s+[A-Z][\wÀ-ÿ'’.-]+){1,3}/im,"Named byline found");
+ const date=has(/\b(20\d\d[-\/]\d{1,2}[-\/]\d{1,2}|\d{1,2}[\/\-]\d{1,2}[\/\-]20\d\d|(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\s+\d{1,2},?\s+20\d\d)\b/i,"Publication date found");
+ const links=(t.match(/https?:\/\/[^\s)]+/g)||[]).length;
+ if(links)signals.push(links+" source link(s) in text");
+ const quotes=has(/[“"][^”"]{20,}[”"]/,"Direct quote found");
+ const study=has(/\b(study|research|university|journal|according to|data from|estudo|pesquisa|universidade|segundo)\b/i,"Source attribution language");
+ const corrections=has(/\b(correction|corrections policy|editorial policy|correção|política editorial)\b/i,"Corrections/editorial policy mentioned");
+ const about=has(/\b(about us|our team|editorial team|sobre nós|nossa equipe)\b/i,"About/team mentioned");
+ const creds=has(/\b(phd|m\.d\.|professor|researcher|journalist|specialist|doutor|professor|pesquisador|jornalista|especialista)\b/i,"Author credential mentioned");
+ const social=has(/linkedin\.com|orcid\.org|lattes/i,"Verifiable profile link (LinkedIn/ORCID/Lattes)");
+ const anon=/\b(anonymous|staff reports?|redação|equipe)\b/i.test(t)&&!byline;
+ if(anon)signals.push("Anonymous/staff attribution only");
+ const words=t.split(/\s+/).filter(Boolean).length;
+ const D="declared",A="absent";
+ const site={},author={},forgery={};
+ if(!isUrl&&words>=40){
+  site.identity_transparency=about?D:undefined;
+  site.editorial_policy_corrections=corrections?D:undefined;
+  site.primary_sources=(links>=2||study)?D:(links===1?D:A);
+  site.authorship_system=byline?D:(anon?A:undefined);
+  author.identity_verifiable=byline?D:(anon?A:undefined);
+  author.credentials_corroborated=social?D:(creds?D:undefined);
+  author.transparency=date?D:undefined;
+  author.publication_history=date?D:undefined;
+  author.topical_experience_match=creds?D:undefined;
+  forgery.no_primary_source=(links===0&&!study)?1:0;
+  forgery.anonymous_cluster=anon?1:0;
+ }
+ return{evidence:{entity:domain||"pasted article",site,author,forgery},signals,isUrl,domain,words};
+}
+function bar(label,value,cls){
+ if(value===null||value===undefined)return `<div class="card"><strong>${label}</strong><div class="big">Unknown</div><p class="note">Not enough evidence in what you pasted — unknown never penalizes.</p></div>`;
+ return `<div class="card"><strong>${label}</strong><div class="big">${value}<small>/100</small></div><div class="bar"><div class="fill ${cls||""}" style="width:${Math.max(0,Math.min(100,value))}%"></div></div></div>`;
+}
+function render(raw){
+ const {evidence,signals,isUrl,domain,words}=evidenceFromText(raw);
+ const r=assess(evidence), box=document.getElementById("result");
+ if(isUrl){box.innerHTML=`<div class="card"><strong>URL received: ${domain||"unknown domain"}</strong>
+ <p>A URL alone cannot be read from your browser, so no score is invented from it.
+ Paste the article headline + text above and check again for Site, Author, Weight, Risk and confidence.</p></div>`;return}
+ if(words<40){box.innerHTML=`<div class="card"><strong>Too little text to assess honestly.</strong>
+ <p>Paste the headline plus at least a few paragraphs (byline, date and sources included when present).</p></div>`;return}
+ const conf=Math.round(Math.min(r.site_eeat.confidence,r.author_eeat.confidence)*100);
+ box.innerHTML=`<h2>Result ${r.provisional?"(provisional — low confidence)":""}</h2>
+ ${bar("Site E-E-A-T",r.site_eeat.score)}
+ ${bar("Author E-E-A-T",r.author_eeat.score)}
+ ${bar("Veracity Weight = √(site × author)",r.veracity_weight)}
+ ${bar("Forgery Risk (pattern indicator, never an accusation)",r.forgery_risk,"risk")}
+ <div class="card"><strong>Confidence</strong><div class="big">${conf}%</div>
+ <h3>Evidence checklist</h3><ul>${["Named byline found","Publication date found","Direct quote found","Source attribution language","Corrections/editorial policy mentioned","About/team mentioned","Author credential mentioned"].map(x=>`<li>${signals.includes(x)?"✓":"○ unknown —"} ${x}</li>`).join("")}</ul>
+ <p class="note">Signals read from your text: ${signals.length?signals.join("; "):"none found"}.
+ Everything not found stayed <em>unknown</em> and was excluded, not penalized.
+ ${r.audit_warning?"<strong>"+r.audit_warning+"</strong>":""}</p></div>`;
+}
+const news=document.getElementById("news");
+document.getElementById("check").onclick=()=>render(news.value);
+document.getElementById("demoStrong").onclick=()=>{news.value=`City Hospital Study Links Sleep and Recovery\nBy Ana Ribeiro, health journalist\nMarch 4, 2026\nAccording to a university study published this week, patients who slept eight hours recovered faster. "The effect was consistent across age groups," said the lead researcher, a professor of medicine. Data from the journal article are available at https://example.org/study and https://example.org/data. Our editorial team follows a corrections policy. About us: independent health newsroom.`;render(news.value)};
+document.getElementById("demoWeak").onclick=()=>{news.value=`SHOCKING cure doctors hide from you!!! This miracle product fixes everything in 3 days, everyone is talking about it, share before they delete this. Anonymous staff reports say thousands already bought it and results are guaranteed for everybody, no side effects ever, buy now while it lasts today only hurry hurry.`;render(news.value)};
+// ---- Advanced JSON wiring (unchanged behaviour) ----
 const ev=document.getElementById("ev"),out=document.getElementById("out");
 ev.value=JSON.stringify(strong,null,2);
 document.getElementById("example").onclick=()=>ev.value=JSON.stringify(strong,null,2);
