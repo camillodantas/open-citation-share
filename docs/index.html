@@ -96,9 +96,10 @@ function evidenceFromText(raw,meta){
  const isUrl=/^https?:\/\/\S+$/i.test(t);
  let domain=meta.domain||null; if(isUrl){try{domain=new URL(t).hostname}catch(e){}}
  const has=(re,label)=>{const m=re.test(t); if(m&&!signals.includes(label))signals.push(label); return m};
- const byline=has(/(^|\n)\s*(by|por)\s+[A-Z][\wÀ-ÿ'’.-]+(\s+[A-Z][\wÀ-ÿ'’.-]+){1,3}/im,"Named byline found")||!!meta.author;
+ const byline=has(/(^|\n)\s*(by|por|autor|author)\s*:?\s+[A-Z][\wÀ-ÿ'’.-]+(\s+[A-Z][\wÀ-ÿ'’.-]+){0,3}/im,"Named byline found")
+  ||has(/(^|\n)\s*[-*]?\s*\*{0,2}(name|nome)\s*:?\s*\*{0,2}\s*:?\s*[A-Z][\wÀ-ÿ'’.-]+(\s+[A-Z][\wÀ-ÿ'’.-]+){1,3}/im,"Named byline found")||!!meta.author;
  if(meta.author&&!signals.includes("Named byline found"))signals.push("Named byline found");
- const date=has(/\b(20\d\d[-\/]\d{1,2}[-\/]\d{1,2}|\d{1,2}[\/\-]\d{1,2}[\/\-]20\d\d|(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\s+\d{1,2},?\s+20\d\d|\d{1,2}\s+de\s+(janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\s+de\s+20\d\d)\b/i,"Publication date found")||!!meta.date;
+ const date=has(/\b(20\d\d[-\/]\d{1,2}[-\/]\d{1,2}|\d{1,2}[\/\-]\d{1,2}[\/\-]20\d\d|(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec|fev|abr|mai|ago|set|out|dez)[a-zç]*\.?\s+\d{1,2},?\s+20\d\d|\d{1,2}\s+(de\s+)?(janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro|jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez)\.?\s+(de\s+)?20\d\d)\b/i,"Publication date found")||!!meta.date;
  if(meta.date&&!signals.includes("Publication date found"))signals.push("Publication date found");
  const links=(t.match(/https?:\/\/[^\s)]+/g)||[]).length;
  if(links)signals.push(links+" source link(s) in text");
@@ -106,7 +107,7 @@ function evidenceFromText(raw,meta){
  const study=has(/\b(study|research|university|journal|according to|data from|estudo|pesquisa|universidade|segundo)\b/i,"Source attribution language");
  const corrections=has(/\b(correction|corrections policy|editorial policy|correção|política editorial)\b/i,"Corrections/editorial policy mentioned")||!!meta.correctionsLink;
  if(meta.correctionsLink&&!signals.includes("Corrections/editorial policy mentioned"))signals.push("Corrections/editorial policy mentioned");
- const about=has(/\b(about us|our team|editorial team|sobre nós|nossa equipe|quem somos)\b/i,"About/team mentioned")||!!meta.aboutLink;
+ const about=has(/\b(about us|about the author|meet the author|our team|editorial team|sobre nós|sobre o autor|sobre o chef|conheça o autor|nossa equipe|quem somos|responsável pelas receitas|testa, faz e escreve)\b/i,"About/team mentioned")||!!meta.aboutLink;
  if(meta.aboutLink&&!signals.includes("About/team mentioned"))signals.push("About/team mentioned");
  const creds=has(/\b(phd|m\.d\.|professor|researcher|journalist|specialist|chef|cook|author|doutor|pesquisador|jornalista|especialista|autor|cozinheiro)\b/i,"Author credential mentioned");
  const social=has(/linkedin\.com|orcid\.org|lattes/i,"Verifiable profile link (LinkedIn/ORCID/Lattes)")||!!meta.socialLink;
@@ -142,9 +143,20 @@ async function fetchWithTimeout(url,ms){
  try{const r=await fetch(url,{signal:c.signal,redirect:"follow"});
   if(!r.ok)throw new Error("HTTP "+r.status);
   const text=await r.text();
-  if(!text||text.trim().length<200)throw new Error("empty response");
+  if(!text||text.trim().length<50)throw new Error("empty response");
   return text;
  }finally{clearTimeout(timer)}
+}
+function extractionScore(parsed){
+ // A short JS shell / bot page must never win over a fuller extraction:
+ // score by usable text plus the metadata signals we actually grade.
+ let s=Math.min(parsed.composed.length,20000);
+ if(parsed.meta.author)s+=2000;
+ if(parsed.meta.date)s+=1500;
+ if(parsed.meta.aboutLink)s+=1000;
+ if(parsed.meta.correctionsLink)s+=500;
+ if(parsed.meta.socialLink)s+=500;
+ return s;
 }
 async function fetchPage(url){
  const routes=[
@@ -152,11 +164,18 @@ async function fetchPage(url){
   ["r.jina.ai reader","https://r.jina.ai/"+url],
   ["AllOrigins proxy","https://api.allorigins.win/raw?url="+encodeURIComponent(url)]
  ];
- const errors=[];
+ const errors=[];let best=null;
  for(const[name,route]of routes){
-  try{return{text:await fetchWithTimeout(route,15000),via:name}}
-  catch(e){errors.push(name+": "+(e&&e.message?e.message:e))}
+  try{
+   const text=await fetchWithTimeout(route,15000);
+   const parsed=parseFetched(text,url);
+   const cand={text,via:name,parsed,score:extractionScore(parsed)};
+   if(!best||cand.score>best.score)best=cand;
+   // Good enough: real article body plus author or date — stop early.
+   if(parsed.composed.length>=3000&&(parsed.meta.author||parsed.meta.date))break;
+  }catch(e){errors.push(name+": "+(e&&e.message?e.message:e))}
  }
+ if(best)return best;
  throw new Error(errors.join(" · "));
 }
 function parseFetched(text,url){
@@ -166,13 +185,20 @@ function parseFetched(text,url){
   const doc=new DOMParser().parseFromString(text,"text/html");
   title=(doc.querySelector("title")||{}).textContent||"";
   const m=s=>{const el=doc.querySelector(s);return el?(el.getAttribute("content")||el.getAttribute("datetime")||""):""};
-  author=m('meta[name="author"]')||m('meta[property="article:author"]');
-  date=m('meta[property="article:published_time"]')||m("time[datetime]");
+  author=m('meta[name="author"]')||m('meta[property="article:author"]')
+   ||m('meta[name="dc.creator"]')||m('meta[name="twitter:creator"]');
+  date=m('meta[property="article:published_time"]')||m('meta[name="date"]')
+   ||m('meta[name="dc.date"]')||m("time[datetime]")
+   ||m('meta[property="article:modified_time"]');
+  if(!author){const el=doc.querySelector('[rel="author"],[itemprop="author"] [itemprop="name"],[itemprop="author"],.author-name,.byline,.post-author');
+   if(el)author=(el.textContent||"").replace(/^\s*(by|por)\s+/i,"").trim().split("\n")[0].trim()}
+  if(!date){const el=doc.querySelector("time,.published,.post-date,.entry-date");
+   if(el)date=(el.getAttribute("datetime")||el.textContent||"").trim()}
   doc.querySelectorAll('script[type="application/ld+json"]').forEach(s=>{
    try{const walk=o=>{if(!o||typeof o!=="object")return;
      if(!author&&o.author){const a=Array.isArray(o.author)?o.author[0]:o.author;
       author=typeof a==="string"?a:(a&&a.name)||""}
-     if(!date&&o.datePublished)date=String(o.datePublished);
+     if(!date&&(o.datePublished||o.dateModified))date=String(o.datePublished||o.dateModified);
      Object.values(o).forEach(walk)};walk(JSON.parse(s.textContent))}catch(e){}
   });
   hrefs=[...doc.querySelectorAll("a[href]")].map(a=>a.getAttribute("href")||"");
@@ -181,16 +207,22 @@ function parseFetched(text,url){
  }else{
   const t=text.match(/^Title:\s*(.+)$/m); if(t)title=t[1].trim();
   const p=text.match(/^Published Time:\s*(.+)$/m); if(p)date=p[1].trim();
-  const a=text.match(/(?:^|\n)(?:By|Por)\s+([A-Z][\wÀ-ÿ'’.-]+(?:\s+[A-Z][\wÀ-ÿ'’.-]+){1,3})/)
-   ||text.match(/(?:^|\n)([A-Z][\wÀ-ÿ'’.-]+(?:\s+[A-Z][\wÀ-ÿ'’.-]+){1,3}),\s+(?:CEO|chef|autor|author|jornalista|journalist|professor|pesquisador|researcher)\b/);
+  const a=text.match(/(?:^|\n)\s*(?:By|Por|Autor|Author)\s*:?\s+([A-Z][\wÀ-ÿ'’.-]+(?:\s+[A-Z][\wÀ-ÿ'’.-]+){0,3})/)
+   ||text.match(/(?:^|\n)\s*[-*]?\s*\*{0,2}(?:Name|Nome)\s*:?\s*\*{0,2}\s*:?\s*([A-Z][\wÀ-ÿ'’.-]+(?:\s+[A-Z][\wÀ-ÿ'’.-]+){1,3})/)
+   ||text.match(/(?:^|\n)([A-Z][\wÀ-ÿ'’.-]+(?:\s+[A-Z][\wÀ-ÿ'’.-]+){1,3}),\s+(?:CEO|chef|autor|author|jornalista|journalist|professor|pesquisador|researcher)\b/)
+   ||text.match(/(?:dicas|receitas|artigos|textos)\s+d[oa]\s+([A-Z][\wÀ-ÿ'’.-]+)/i);
   if(a)author=a[1].trim();
-  hrefs=[...text.matchAll(/\]\((https?:\/\/[^)\s]+)\)/g)].map(x=>x[1]);
+  if(!date){const d=text.match(/\b(20\d\d-\d{1,2}-\d{1,2}|\d{1,2}[\/\-]\d{1,2}[\/\-]20\d\d|\d{1,2}\s+de\s+(?:janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\s+de\s+20\d\d)\b/i);
+   if(d)date=d[1]}
+  hrefs=[...text.matchAll(/\]\((https?:\/\/[^)\s]+)\)/g)].map(x=>x[1])
+   .concat([...text.matchAll(/https?:\/\/[^\s)\]]+/g)].map(x=>x[0]));
   body=text.replace(/^(Title|URL Source|Published Time):.*$/gm,"")
    .replace(/^Markdown Content:\s*$/m,"")
    .replace(/!?\[[^\]]*\]\([^)]+\)/g,m=>{const t=m.match(/\[([^\]]*)\]/);return t?t[1]:""});
  }
  const abs=hrefs.map(h=>{try{return new URL(h,url).href}catch(e){return ""}}).filter(Boolean);
- meta.aboutLink=abs.some(h=>/\/(about|sobre|quem-somos|equipe|team|author|autor)(\/|$|\?)/i.test(h));
+ meta.aboutLink=abs.some(h=>/\/(about|sobre|quem-somos|equipe|team|author|autor)([-_\/]|$|\?)/i.test(h))
+  ||/\b(about the author|meet the author|sobre o autor|sobre o chef|conheça o autor|responsável pelas receitas|testa, faz e escreve pessoalmente)\b/i.test(body);
  meta.correctionsLink=abs.some(h=>/(correction|correcao|correção|editorial)/i.test(h));
  meta.socialLink=abs.some(h=>/linkedin\.com|orcid\.org|lattes/i.test(h));
  const external=[...new Set(abs.filter(h=>{try{return new URL(h).hostname!==meta.domain}catch(e){return false}}))].slice(0,20);
@@ -213,11 +245,10 @@ async function render(rawInput){
   box.innerHTML=`<div class="card"><strong>Fetching ${esc(parsed.hostname)}…</strong>
   <p class="note">Trying direct access, then free reader proxies. This can take a few seconds.</p></div>`;
   try{
-   const{text,via}=await fetchPage(url);
-   const got=parseFetched(text,url);
+   const{text,via,parsed:got}=await fetchPage(url);
    raw=got.composed;meta=got.meta;
    banner=`<div class="card"><strong>Fetched:</strong> ${esc(got.title||url)}<br>
-   <span class="note">${esc(url)} · via ${esc(via)} · scored from the fetched page text and metadata below.</span></div>`;
+   <span class="note">${esc(url)} · via ${esc(via)} · ${got.composed.length} characters extracted${got.meta.author?" · author: "+esc(got.meta.author):""}${got.meta.date?" · date: "+esc(got.meta.date):""} · scored from the fetched page text and metadata below.</span></div>`;
   }catch(e){
    box.innerHTML=`<div class="card"><strong>Could not fetch that URL automatically.</strong>
    <p>${esc(e.message)}</p>
